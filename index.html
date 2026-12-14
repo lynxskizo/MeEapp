@@ -4261,6 +4261,15 @@ const App = {
       .replace(/'/g, '&#39;');
   }
 };
+<link rel="manifest" href="./manifest.json" />
+<link rel="apple-touch-icon" href="./icon-192.png" />
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' });
+    });
+  }
+</script>
 
 window.addEventListener('DOMContentLoaded', () => {
   App.init();
