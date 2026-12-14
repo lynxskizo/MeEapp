@@ -1,0 +1,4239 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0d5c3b" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mee" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <title>Mee — Offline Personal Sanctuary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --font-latin: "Times New Roman", Times, Georgia, serif;
+      --font-bangla: "Hind Siliguri", system-ui, -apple-system, sans-serif;
+      --font-active: var(--font-latin);
+
+      /* Theme 1: Green & White (Default) */
+      --bg-grad-1: #062c1e;
+      --bg-grad-2: #0d4a33;
+      --bg-grad-3: #146948;
+      --leaf-tint-1: rgba(52, 211, 153, 0.22);
+      --leaf-tint-2: rgba(167, 243, 208, 0.16);
+      --glass-bg: rgba(255, 255, 255, 0.14);
+      --glass-bg-strong: rgba(10, 46, 33, 0.62);
+      --glass-card-inner: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.28);
+      --glass-specular: rgba(255, 255, 255, 0.55);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(240, 253, 244, 0.82);
+      --text-muted: rgba(209, 250, 229, 0.64);
+      --accent: #34d399;
+      --accent-strong: #10b981;
+      --accent-contrast: #042f20;
+      --accent-soft: rgba(52, 211, 153, 0.22);
+      --danger: #fb7185;
+      --warning: #fbbf24;
+      --shadow-glass: 0 18px 42px rgba(2, 20, 13, 0.36);
+    }
+
+    [data-theme="orange"] {
+      --bg-grad-1: #3b1704;
+      --bg-grad-2: #6b2b08;
+      --bg-grad-3: #9a3e0c;
+      --leaf-tint-1: rgba(251, 146, 60, 0.24);
+      --leaf-tint-2: rgba(254, 215, 170, 0.16);
+      --glass-bg: rgba(255, 255, 255, 0.14);
+      --glass-bg-strong: rgba(56, 22, 5, 0.66);
+      --glass-card-inner: rgba(255, 255, 255, 0.09);
+      --glass-border: rgba(255, 255, 255, 0.30);
+      --glass-specular: rgba(255, 247, 237, 0.60);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 247, 237, 0.85);
+      --text-muted: rgba(254, 215, 170, 0.68);
+      --accent: #fb923c;
+      --accent-strong: #f97316;
+      --accent-contrast: #331203;
+      --accent-soft: rgba(251, 146, 60, 0.24);
+      --danger: #fda4af;
+      --warning: #fde047;
+      --shadow-glass: 0 18px 42px rgba(28, 10, 2, 0.38);
+    }
+
+    [data-theme="bw"] {
+      --bg-grad-1: #09090b;
+      --bg-grad-2: #18181b;
+      --bg-grad-3: #27272a;
+      --leaf-tint-1: rgba(255, 255, 255, 0.12);
+      --leaf-tint-2: rgba(212, 212, 216, 0.08);
+      --glass-bg: rgba(255, 255, 255, 0.09);
+      --glass-bg-strong: rgba(12, 12, 14, 0.78);
+      --glass-card-inner: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.26);
+      --glass-specular: rgba(255, 255, 255, 0.58);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(244, 244, 245, 0.85);
+      --text-muted: rgba(161, 161, 170, 0.78);
+      --accent: #ffffff;
+      --accent-strong: #e4e4e7;
+      --accent-contrast: #09090b;
+      --accent-soft: rgba(255, 255, 255, 0.18);
+      --danger: #f87171;
+      --warning: #facc15;
+      --shadow-glass: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-active);
+      color: var(--text-primary);
+      background: linear-gradient(145deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 48%, var(--bg-grad-3) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      transition: background 0.45s ease, color 0.3s ease;
+    }
+
+    .font-bn {
+      font-family: var(--font-bangla) !important;
+    }
+
+    /* Liquid Glass Surfaces */
+    .liquid-glass {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.18) 0%, var(--glass-bg) 45%, rgba(255, 255, 255, 0.06) 100%);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 0 var(--glass-specular),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
+        var(--shadow-glass);
+      border-radius: 1.35rem;
+    }
+
+    .liquid-glass-strong {
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.16) 0%, var(--glass-bg-strong) 100%);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 0 var(--glass-specular),
+        0 20px 50px rgba(0, 0, 0, 0.42);
+      border-radius: 1.35rem;
+    }
+
+    .liquid-pill {
+      background: var(--glass-card-inner);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.32);
+      border-radius: 1rem;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .liquid-pill:active {
+      transform: scale(0.97);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-strong) 100%);
+      color: var(--accent-contrast);
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        0 8px 20px rgba(0, 0, 0, 0.22);
+      border-radius: 0.95rem;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-accent:hover {
+      opacity: 0.94;
+    }
+
+    .btn-accent:active {
+      transform: scale(0.97);
+    }
+
+    .glass-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      border-radius: 0.85rem;
+      padding: 0.62rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .glass-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .glass-input:focus {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    select.glass-input option {
+      background: #11241c;
+      color: #ffffff;
+    }
+
+    [data-theme="orange"] select.glass-input option {
+      background: #3b1704;
+      color: #ffffff;
+    }
+
+    [data-theme="bw"] select.glass-input option {
+      background: #18181b;
+      color: #ffffff;
+    }
+
+    /* Splash Screen Animations (GPU Composited: transform & opacity only) */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, #136143 0%, #06281b 75%, #03170f 100%);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    #splash-screen.splash-hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    @keyframes ripplePulse {
+      0% {
+        transform: scale(0.55);
+        opacity: 0.75;
+      }
+      100% {
+        transform: scale(1.85);
+        opacity: 0;
+      }
+    }
+
+    @keyframes dropFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    @keyframes leafSway {
+      0%, 100% {
+        transform: rotate(-2deg) scale(1);
+      }
+      50% {
+        transform: rotate(2.5deg) scale(1.02);
+      }
+    }
+
+    .splash-ripple-1 {
+      transform-origin: center;
+      animation: ripplePulse 2.2s infinite ease-out;
+    }
+
+    .splash-ripple-2 {
+      transform-origin: center;
+      animation: ripplePulse 2.2s 0.7s infinite ease-out;
+    }
+
+    .splash-drop {
+      animation: dropFloat 2.4s infinite ease-in-out;
+    }
+
+    .ambient-leaf {
+      transform-origin: center;
+      animation: leafSway 9s infinite ease-in-out;
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 210px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      border-radius: 1.25rem;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Breathing Circle */
+    .breath-orb {
+      transition: transform 4s cubic-bezier(0.37, 0, 0.63, 1), opacity 1s ease;
+      will-change: transform, opacity;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible,
+    select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* View Transitions */
+    .view-panel {
+      animation: panelFade 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hide scrollbar for horizontal nav chips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-300 selection:text-emerald-950">
+
+  <!-- BOTANICAL SPLASH SCREEN -->
+  <div id="splash-screen" aria-hidden="true">
+    <div class="relative flex flex-col items-center justify-center px-6 text-center">
+      <!-- Ambient Corner Leaves -->
+      <svg class="w-64 h-64 sm:w-72 sm:h-72" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="splashLeafGrad" x1="30" y1="30" x2="220" y2="230" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#6ee7b7" />
+            <stop offset="55%" stop-color="#10b981" />
+            <stop offset="100%" stop-color="#065f46" />
+          </linearGradient>
+          <linearGradient id="splashDropGrad" x1="130" y1="72" x2="130" y2="165" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="55%" stop-color="#a7f3d0" />
+            <stop offset="100%" stop-color="#34d399" />
+          </linearGradient>
+        </defs>
+        <!-- Water Ripples -->
+        <circle cx="130" cy="182" r="44" stroke="rgba(167,243,208,0.45)" stroke-width="1.5" class="splash-ripple-1" />
+        <circle cx="130" cy="182" r="44" stroke="rgba(255,255,255,0.35)" stroke-width="1.2" class="splash-ripple-2" />
+        <!-- Outer Botanical Leaf Cradle -->
+        <path d="M52 152C52 104 94 74 130 62C122 108 98 148 52 152Z" fill="url(#splashLeafGrad)" opacity="0.88" />
+        <path d="M208 152C208 104 166 74 130 62C138 108 162 148 208 152Z" fill="url(#splashLeafGrad)" opacity="0.72" />
+        <!-- Sweeping Lower Leaf -->
+        <path d="M44 164C86 196 174 196 216 164C178 178 82 178 44 164Z" fill="#a7f3d0" opacity="0.8" />
+        <!-- Central Water Droplet -->
+        <g class="splash-drop">
+          <path d="M130 74C130 74 102 112 102 132C102 147.464 114.536 160 130 160C145.464 160 158 147.464 158 132C158 112 130 74 130 74Z" fill="url(#splashDropGrad)" />
+          <path d="M118 124C116 132 119 141 125 145" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
+        </g>
+      </svg>
+
+      <h1 class="mt-2 text-4xl sm:text-5xl font-bold tracking-wider text-white">Mee</h1>
+      <p class="mt-2 text-sm sm:text-base tracking-widest uppercase text-emerald-200/85">Pure Offline Sanctuary</p>
+      <div class="mt-6 w-44 h-1.5 rounded-full bg-white/15 overflow-hidden">
+        <div id="splash-bar" class="h-full w-1/3 bg-emerald-300 rounded-full transition-all duration-700"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AMBIENT REALISTIC BOTANICAL LEAF & WATER LAYER -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <!-- Top Left Botanical Fern/Leaf -->
+    <svg class="absolute -top-12 -left-14 w-80 h-80 sm:w-[28rem] sm:h-[28rem] ambient-leaf opacity-80" viewBox="0 0 400 400" fill="none">
+      <path d="M10 10C140 20 250 110 310 260C170 230 65 145 10 10Z" fill="var(--leaf-tint-1)" />
+      <path d="M10 10C120 115 210 190 310 260" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+      <path d="M85 45C135 55 175 85 205 130" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" />
+      <path d="M55 95C105 110 145 145 175 190" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" />
+      <!-- Dew Drops on Leaf -->
+      <circle cx="155" cy="112" r="7" fill="rgba(255,255,255,0.26)" />
+      <circle cx="153" cy="110" r="2" fill="rgba(255,255,255,0.75)" />
+      <circle cx="215" cy="178" r="10" fill="rgba(255,255,255,0.20)" />
+      <circle cx="212" cy="175" r="2.8" fill="rgba(255,255,255,0.75)" />
+    </svg>
+
+    <!-- Bottom Right Botanical Leaf -->
+    <svg class="absolute -bottom-16 -right-16 w-80 h-80 sm:w-[30rem] sm:h-[30rem] ambient-leaf opacity-80" style="animation-delay: -4s;" viewBox="0 0 400 400" fill="none">
+      <path d="M390 390C255 375 140 280 85 130C225 160 330 250 390 390Z" fill="var(--leaf-tint-2)" />
+      <path d="M390 390C275 280 185 205 85 130" stroke="rgba(255,255,255,0.20)" stroke-width="1.5" />
+      <circle cx="235" cy="265" r="9" fill="rgba(255,255,255,0.22)" />
+      <circle cx="232" cy="262" r="2.5" fill="rgba(255,255,255,0.7)" />
+    </svg>
+
+    <!-- Subtle Water Ripple Orbs -->
+    <div class="absolute top-1/3 right-1/4 w-72 h-72 rounded-full blur-3xl opacity-25" style="background: var(--accent);"></div>
+    <div class="absolute bottom-1/4 left-1/5 w-80 h-80 rounded-full blur-3xl opacity-20" style="background: var(--glass-specular);"></div>
+  </div>
+
+  <!-- FLOATING LIQUID GLASS ALARM RINGING BANNER -->
+  <div id="alarm-ringing-banner" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-lg hidden">
+    <div class="liquid-glass-strong p-4 border-2 border-amber-300/70 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 animate-pulse" style="background: var(--accent-soft); color: var(--accent);">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-wider font-bold" style="color: var(--accent);">Alarm Ringing</p>
+          <p id="ringing-alarm-title" class="text-base font-bold leading-tight">Morning Focus</p>
+          <p id="ringing-alarm-time" class="text-xs opacity-80">07:00</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+        <button onclick="App.snoozeActiveAlarm()" class="liquid-pill px-3.5 py-2 text-xs font-bold">Snooze 5m</button>
+        <button onclick="App.dismissActiveAlarm()" class="btn-accent px-4 py-2 text-xs">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING TOAST / MESSAGE BOX -->
+  <div id="toast-box" class="fixed bottom-24 md:bottom-6 right-4 z-50 max-w-sm pointer-events-none transition-all duration-300 opacity-0 translate-y-3">
+    <div class="liquid-glass-strong px-4 py-3 text-sm font-medium flex items-center gap-2.5">
+      <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: var(--accent);"></span>
+      <span id="toast-text">Saved locally</span>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div class="relative z-10 min-h-screen flex flex-col md:flex-row max-w-7xl mx-auto px-3 sm:px-5 pt-3 pb-24 md:pb-6 gap-4">
+
+    <!-- DESKTOP / TABLET SIDEBAR RAIL -->
+    <aside class="hidden md:flex md:w-64 lg:w-72 shrink-0 flex-col justify-between liquid-glass p-4 sticky top-4 h-[calc(100vh-2rem)]">
+      <div>
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between pb-4 border-b border-white/15">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl flex items-center justify-center liquid-pill">
+              <svg class="w-6 h-6" viewBox="0 0 40 40" fill="none">
+                <path d="M8 25C8 16 15 11 20 9C19 17 15 24 8 25Z" fill="var(--accent)" />
+                <path d="M32 25C32 16 25 11 20 9C21 17 25 24 32 25Z" fill="var(--accent)" opacity="0.7" />
+                <path d="M20 12C20 12 15 19 15 23C15 25.76 17.24 28 20 28C22.76 28 25 25.76 25 23C25 19 20 12 20 12Z" fill="#ffffff" />
+              </svg>
+            </div>
+            <div>
+              <span class="text-xl font-bold tracking-wide block leading-none">Mee</span>
+              <span class="text-[11px] uppercase tracking-widest opacity-70" data-i18n="offlineSanctuary">Offline Sanctuary</span>
+            </div>
+          </div>
+          <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-full" style="background: var(--accent-soft); color: var(--accent);">100% Local</span>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav id="desktop-nav" class="mt-4 space-y-1.5" aria-label="Primary Navigation"></nav>
+      </div>
+
+      <!-- Mini Live Screen Time & Quick Install -->
+      <div class="pt-3 border-t border-white/15 space-y-2.5">
+        <div class="liquid-pill p-3 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider opacity-70" data-i18n="meeSession">Mee Active Time</p>
+            <p id="sidebar-live-timer" class="text-sm font-bold tabular-nums">00m 00s</p>
+          </div>
+          <div class="w-8 h-8 rounded-xl flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15 15" />
+            </svg>
+          </div>
+        </div>
+        <button id="pwa-install-btn-desktop" onclick="App.triggerInstall()" class="hidden w-full btn-accent py-2.5 px-3 text-xs flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span data-i18n="installApp">Install Mee App</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main class="flex-1 min-w-0 flex flex-col gap-4">
+      <!-- TOP HEADER BAR -->
+      <header class="liquid-glass px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Mobile Logo -->
+          <div class="md:hidden w-9 h-9 rounded-xl flex items-center justify-center liquid-pill shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 40 40" fill="none">
+              <path d="M8 25C8 16 15 11 20 9C19 17 15 24 8 25Z" fill="var(--accent)" />
+              <path d="M32 25C32 16 25 11 20 9C21 17 25 24 32 25Z" fill="var(--accent)" opacity="0.7" />
+              <path d="M20 12C20 12 15 19 15 23C15 25.76 17.24 28 20 28C22.76 28 25 25.76 25 23C25 19 20 12 20 12Z" fill="#ffffff" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h2 id="header-page-title" class="text-lg sm:text-xl font-bold truncate">Command Center</h2>
+            <p id="header-date-subtitle" class="text-xs opacity-75 truncate">Offline Ready</p>
+          </div>
+        </div>
+
+        <!-- Quick Header Controls -->
+        <div class="flex items-center gap-2">
+          <button id="pwa-install-btn-mobile" onclick="App.triggerInstall()" class="hidden md:hidden btn-accent px-3 py-1.5 text-xs">Install</button>
+          <select id="header-lang-select" onchange="App.setLanguage(this.value)" aria-label="Language Selector" class="liquid-pill px-2.5 py-1.5 text-xs font-semibold bg-transparent outline-none cursor-pointer">
+            <option value="en">EN</option>
+            <option value="bn">বাংলা</option>
+            <option value="ar">العربية</option>
+            <option value="hi">हिन्दी</option>
+            <option value="es">ES</option>
+            <option value="fr">FR</option>
+          </select>
+          <button onclick="App.navigate('profile')" class="liquid-pill p-1.5 pr-3 flex items-center gap-2" title="Profile">
+            <div id="header-avatar-wrap" class="w-7 h-7 rounded-full overflow-hidden flex items-center justify-center bg-white/15 shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <span id="header-user-name" class="text-xs font-semibold max-w-[90px] truncate">You</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- DYNAMIC MODULE CONTAINER -->
+      <section id="app-view" class="flex-1 min-w-0"></section>
+    </main>
+  </div>
+
+  <!-- MOBILE BOTTOM SCROLLABLE NAVIGATION BAR -->
+  <nav id="mobile-nav" class="md:hidden fixed bottom-2.5 left-2.5 right-2.5 z-40 liquid-glass-strong px-2 py-1.5 flex items-center justify-between gap-1 overflow-x-auto no-scrollbar" aria-label="Mobile Navigation"></nav>
+
+  <!-- REUSABLE MODAL BACKDROP -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4" onclick="if(event.target===this) App.closeModal()">
+    <div id="modal-card" class="liquid-glass-strong w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/15 pb-3">
+        <h3 id="modal-title" class="text-lg font-bold">Modal</h3>
+        <button onclick="App.closeModal()" class="liquid-pill p-2" aria-label="Close">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+<script>
+/* PWA registration is performed after the App controller is defined. */
+
+/* ============================================================================
+   2. DUAL PERSISTENCE ENGINE (IndexedDB PRIMARY + localStorage MIRROR)
+   ============================================================================ */
+const StorageEngine = {
+  DB_NAME: 'MeeOfflineDB',
+  DB_VERSION: 1,
+  STORE_NAME: 'mee_state',
+  LS_KEY: 'mee_offline_state_v1',
+  db: null,
+
+  async init() {
+    return new Promise((resolve) => {
+      if (!window.indexedDB) {
+        resolve(false);
+        return;
+      }
+      const req = indexedDB.open(this.DB_NAME, this.DB_VERSION);
+      req.onupgradeneeded = (e) => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(this.STORE_NAME)) {
+          db.createObjectStore(this.STORE_NAME);
+        }
+      };
+      req.onsuccess = (e) => {
+        this.db = e.target.result;
+        resolve(true);
+      };
+      req.onerror = () => resolve(false);
+    });
+  },
+
+  async load() {
+    let data = null;
+    if (this.db) {
+      data = await new Promise((resolve) => {
+        try {
+          const tx = this.db.transaction(this.STORE_NAME, 'readonly');
+          const store = tx.objectStore(this.STORE_NAME);
+          const req = store.get('root');
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+    }
+    if (!data) {
+      try {
+        const raw = localStorage.getItem(this.LS_KEY);
+        if (raw) data = JSON.parse(raw);
+      } catch {
+        data = null;
+      }
+    }
+    return data;
+  },
+
+  async save(stateObj) {
+    const serialized = JSON.parse(JSON.stringify(stateObj));
+    try {
+      localStorage.setItem(this.LS_KEY, JSON.stringify(serialized));
+    } catch (e) {
+      console.warn('localStorage quota warning:', e);
+    }
+    if (this.db) {
+      try {
+        const tx = this.db.transaction(this.STORE_NAME, 'readwrite');
+        tx.objectStore(this.STORE_NAME).put(serialized, 'root');
+      } catch (e) {
+        console.warn('IndexedDB write warning:', e);
+      }
+    }
+  }
+};
+
+/* ============================================================================
+   3. WEB AUDIO API SYNTHESIZER (CHIMES, TASBIH CLICK, BREATH CUES, WORKOUT)
+   ============================================================================ */
+const SoundEngine = {
+  ctx: null,
+  alarmInterval: null,
+
+  getCtx() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) this.ctx = new AudioCtx();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+    return this.ctx;
+  },
+
+  playTone(freq = 528, duration = 0.35, type = 'sine', volume = 0.16, delay = 0) {
+    if (!App.state.settings.soundEnabled) return;
+    const ctx = this.getCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(volume, now + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  },
+
+  playClick() {
+    this.playTone(680, 0.06, 'triangle', 0.12, 0);
+  },
+
+  playChime() {
+    this.playTone(523.25, 0.45, 'sine', 0.16, 0);
+    this.playTone(659.25, 0.45, 'sine', 0.15, 0.14);
+    this.playTone(783.99, 0.65, 'sine', 0.16, 0.28);
+  },
+
+  playBreathCue(phase) {
+    if (phase === 'Inhale') this.playTone(396, 0.5, 'sine', 0.1, 0);
+    else if (phase === 'Hold') this.playTone(432, 0.35, 'sine', 0.08, 0);
+    else this.playTone(320, 0.55, 'sine', 0.1, 0);
+  },
+
+  startAlarmLoop() {
+    this.stopAlarmLoop();
+    const ringOnce = () => {
+      this.playTone(587.33, 0.35, 'sine', 0.22, 0);
+      this.playTone(783.99, 0.35, 'sine', 0.22, 0.18);
+      this.playTone(1046.5, 0.55, 'sine', 0.24, 0.36);
+    };
+    ringOnce();
+    this.alarmInterval = setInterval(ringOnce, 2200);
+  },
+
+  stopAlarmLoop() {
+    if (this.alarmInterval) {
+      clearInterval(this.alarmInterval);
+      this.alarmInterval = null;
+    }
+  }
+};
+
+/* ============================================================================
+   4. MULTI-LANGUAGE I18N DICTIONARY + BILINGUAL SUPPORT
+   ============================================================================ */
+const I18N = {
+  en: {
+    offlineSanctuary: 'Offline Sanctuary',
+    meeSession: 'Mee Active Time',
+    installApp: 'Install Mee App',
+    navHome: 'Home & Tasks',
+    navStudy: 'Study Plus',
+    navHealth: 'Health',
+    navPrayer: 'Spiritual',
+    navTherapy: 'Therapy',
+    navScreen: 'Screen Time',
+    navProfile: 'Profile & Edu',
+    navSettings: 'Settings',
+    commandCenter: 'Command Center',
+    dailyTasks: 'Daily Tasks & Habits',
+    alarms: 'Alarm System',
+    addTask: 'Add Task',
+    addAlarm: 'Add Alarm',
+    focusMinutes: 'Focus Today',
+    tasksDone: 'Tasks Done',
+    cleanDays: 'Clean Streak',
+    screenToday: 'Screen Today',
+    waterToday: 'Hydration'
+  },
+  bn: {
+    offlineSanctuary: 'অফলাইন নিরাপদ আশ্রয়',
+    meeSession: 'Mee সক্রিয় সময়',
+    installApp: 'Mee অ্যাপ ইনস্টল করুন',
+    navHome: 'হোম ও কাজ',
+    navStudy: 'স্টাডি প্লাস',
+    navHealth: 'স্বাস্থ্য',
+    navPrayer: 'আধ্যাত্মিক',
+    navTherapy: 'থেরাপি',
+    navScreen: 'স্ক্রিন টাইম',
+    navProfile: 'প্রোফাইল ও শিক্ষা',
+    navSettings: 'সেটিংস',
+    commandCenter: 'কমান্ড সেন্টার',
+    dailyTasks: 'দৈনিক কাজ ও অভ্যাস',
+    alarms: 'অ্যালার্ম সিস্টেম',
+    addTask: 'কাজ যোগ করুন',
+    addAlarm: 'অ্যালার্ম যোগ করুন',
+    focusMinutes: 'আজকের ফোকাস',
+    tasksDone: 'সম্পন্ন কাজ',
+    cleanDays: 'মুক্ত থাকার দিন',
+    screenToday: 'আজকের স্ক্রিন',
+    waterToday: 'পানি পান'
+  },
+  ar: {
+    offlineSanctuary: 'ملاذك الشخصي بلا إنترنت',
+    meeSession: 'وقت النشاط في Mee',
+    installApp: 'تثبيت تطبيق Mee',
+    navHome: 'الرئيسية والمهام',
+    navStudy: 'الدراسة',
+    navHealth: 'الصحة',
+    navPrayer: 'العبادة والروحانيات',
+    navTherapy: 'التعافي والعلاج',
+    navScreen: 'وقت الشاشة',
+    navProfile: 'الملف والتعليم',
+    navSettings: 'الإعدادات',
+    commandCenter: 'مركز القيادة',
+    dailyTasks: 'المهام والعادات اليومية',
+    alarms: 'نظام المنبه',
+    addTask: 'إضافة مهمة',
+    addAlarm: 'إضافة منبه',
+    focusMinutes: 'تركيز اليوم',
+    tasksDone: 'المهام المنجزة',
+    cleanDays: 'أيام التعافي',
+    screenToday: 'شاشة اليوم',
+    waterToday: 'شرب الماء'
+  },
+  hi: {
+    offlineSanctuary: 'ऑफ़लाइन व्यक्तिगत आश्रय',
+    meeSession: 'Mee सक्रिय समय',
+    installApp: 'Mee ऐप इंस्टॉल करें',
+    navHome: 'होम और कार्य',
+    navStudy: 'स्टडी प्लस',
+    navHealth: 'स्वास्थ्य',
+    navPrayer: 'आध्यात्मिक',
+    navTherapy: 'थेरेपी',
+    navScreen: 'स्क्रीन टाइम',
+    navProfile: 'प्रोफ़ाइल और शिक्षा',
+    navSettings: 'सेटिंग्स',
+    commandCenter: 'कमांड सेंटर',
+    dailyTasks: 'दैनिक कार्य और आदतें',
+    alarms: 'अलार्म सिस्टम',
+    addTask: 'कार्य जोड़ें',
+    addAlarm: 'अलार्म जोड़ें',
+    focusMinutes: 'आज का फोकस',
+    tasksDone: 'पूर्ण कार्य',
+    cleanDays: 'स्वस्थ दिन',
+    screenToday: 'आज की स्क्रीन',
+    waterToday: 'जल सेवन'
+  },
+  es: {
+    offlineSanctuary: 'Santuario Sin Conexión',
+    meeSession: 'Tiempo Activo en Mee',
+    installApp: 'Instalar App Mee',
+    navHome: 'Inicio y Tareas',
+    navStudy: 'Estudio Plus',
+    navHealth: 'Salud',
+    navPrayer: 'Espiritual',
+    navTherapy: 'Terapia',
+    navScreen: 'Tiempo Pantalla',
+    navProfile: 'Perfil y Edu',
+    navSettings: 'Ajustes',
+    commandCenter: 'Centro de Control',
+    dailyTasks: 'Tareas y Hábitos',
+    alarms: 'Sistema de Alarmas',
+    addTask: 'Nueva Tarea',
+    addAlarm: 'Nueva Alarma',
+    focusMinutes: 'Enfoque Hoy',
+    tasksDone: 'Tareas Listas',
+    cleanDays: 'Racha Limpia',
+    screenToday: 'Pantalla Hoy',
+    waterToday: 'Hidratación'
+  },
+  fr: {
+    offlineSanctuary: 'Sanctuaire Hors Ligne',
+    meeSession: 'Temps Actif Mee',
+    installApp: 'Installer Mee',
+    navHome: 'Accueil & Tâches',
+    navStudy: 'Études Plus',
+    navHealth: 'Santé',
+    navPrayer: 'Spirituel',
+    navTherapy: 'Thérapie',
+    navScreen: 'Temps Écran',
+    navProfile: 'Profil & Édu',
+    navSettings: 'Paramètres',
+    commandCenter: 'Centre de Contrôle',
+    dailyTasks: 'Tâches & Habitudes',
+    alarms: 'Système d’Alarmes',
+    addTask: 'Ajouter Tâche',
+    addAlarm: 'Ajouter Alarme',
+    focusMinutes: 'Focus Aujourd’hui',
+    tasksDone: 'Tâches Faites',
+    cleanDays: 'Série Sobre',
+    screenToday: 'Écran Aujourd’hui',
+    waterToday: 'Hydratation'
+  }
+};
+
+/* ============================================================================
+   5. DEFAULT STATE & STRUCTURAL TEMPLATES (ZERO FAKE DEMO ITEMS)
+   ============================================================================ */
+function getTodayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+const DEFAULT_STATE = {
+  activeTab: 'home',
+  settings: {
+    theme: 'green', // 'green' | 'orange' | 'bw'
+    language: 'en', // 'en' | 'bn' | 'ar' | 'hi' | 'es' | 'fr'
+    bilingual: false,
+    soundEnabled: true
+  },
+  profile: {
+    name: '',
+    bio: '',
+    age: '',
+    gender: '',
+    bloodGroup: '',
+    emergencyContact: '',
+    avatarDataUrl: '',
+    country: 'Bangladesh',
+    educationBoard: 'NCTB Bangla Version',
+    institution: '',
+    department: '',
+    classSemester: '',
+    studentId: ''
+  },
+  tasks: [],
+  taskFilter: { search: '', status: 'all', category: 'all' },
+  alarms: [],
+  study: {
+    subTab: 'pomodoro',
+    pomodoro: {
+      workMins: 25,
+      breakMins: 5,
+      mode: 'work', // 'work' | 'break'
+      secondsLeft: 25 * 60,
+      running: false,
+      subjectTag: 'General Focus',
+      logs: [] // { date, minutes, subject }
+    },
+    subjects: [], // { id, name, chapters: [{ id, title, done }] }
+    exams: [], // { id, title, subject, datetime, done }
+    decks: [], // { id, title, cards: [{ id, front, back, status: 'new'|'known'|'review' }] }
+    timetable: {
+      Monday: [], Tuesday: [], Wednesday: [], Thursday: [], Friday: [], Saturday: [], Sunday: []
+    },
+    gpaRows: [
+      { id: 'g1', subject: '', credit: 3, gradePoint: 4.0 }
+    ],
+    gpaScale: 5.0
+  },
+  health: {
+    subTab: 'workout',
+    routines: [
+      {
+        id: 'rt_fullbody',
+        name: 'Full Body Awakening',
+        exercises: [
+          { id: 'ex1', name: 'Jumping Jacks', durationSec: 40, restSec: 15, reps: '30 reps' },
+          { id: 'ex2', name: 'Bodyweight Squats', durationSec: 45, restSec: 15, reps: '15 reps' },
+          { id: 'ex3', name: 'Push-Ups (or Knee Push-Ups)', durationSec: 40, restSec: 15, reps: '12 reps' },
+          { id: 'ex4', name: 'Forearm Plank Hold', durationSec: 45, restSec: 15, reps: '45 sec' }
+        ]
+      },
+      {
+        id: 'rt_mobility',
+        name: 'Desk Posture & Spine Reset',
+        exercises: [
+          { id: 'ex5', name: 'Neck & Shoulder Rolls', durationSec: 35, restSec: 10, reps: '10 each side' },
+          { id: 'ex6', name: 'Cat-Cow Spinal Stretch', durationSec: 45, restSec: 10, reps: '12 slow reps' },
+          { id: 'ex7', name: 'Deep Squat Hip Opener', durationSec: 45, restSec: 15, reps: 'Hold' }
+        ]
+      }
+    ],
+    workoutLogs: [],
+    waterGoalMl: 2500,
+    waterByDate: {},
+    sleepLogs: [], // { id, date, hours, quality, notes }
+    bmi: { heightCm: 170, weightKg: 65, age: 22, gender: 'male', activity: 1.55 }
+  },
+  spiritual: {
+    religion: 'unselected', // 'unselected' | 'islam' | 'christianity' | 'hinduism' | 'buddhism' | 'mindfulness'
+    islam: {
+      date: getTodayKey(),
+      prayers: [
+        { id: 'fajr', name: 'Fajr', time: '05:10', status: 'Pending', alarm: false },
+        { id: 'dhuhr', name: 'Dhuhr', time: '12:15', status: 'Pending', alarm: false },
+        { id: 'asr', name: 'Asr', time: '15:45', status: 'Pending', alarm: false },
+        { id: 'maghrib', name: 'Maghrib', time: '17:25', status: 'Pending', alarm: false },
+        { id: 'isha', name: 'Isha', time: '18:50', status: 'Pending', alarm: false }
+      ],
+      tasbih: {
+        phrase: 'SubhanAllah',
+        customPhrases: ['SubhanAllah', 'Alhamdulillah', 'Allahu Akbar', 'Astaghfirullah', 'La ilaha illallah'],
+        count: 0,
+        target: 33,
+        lifetime: 0
+      }
+    },
+    generalLogs: [] // { id, date, title, notes, minutes }
+  },
+  therapy: {
+    subTab: 'recovery',
+    habits: [], // { id, name, startTimestamp, dailyCost, dailyMinutes, relapses: [{ date, trigger }] }
+    grounding: {
+      see: ['', '', '', '', ''],
+      feel: ['', '', '', ''],
+      hear: ['', '', ''],
+      smell: ['', ''],
+      taste: ['']
+    },
+    journal: [] // { id, date, mood, trigger, entry }
+  },
+  screenTime: {
+    dailyLimitMins: 180,
+    meeSecondsByDate: {}, // { 'YYYY-MM-DD': number }
+    apps: [] // { id, name, category: 'Productive'|'Social / Entertainment', minutesToday, date }
+  }
+};
+
+/* ============================================================================
+   6. CORE APPLICATION CONTROLLER
+   ============================================================================ */
+const App = {
+  state: null,
+  deferredInstallPrompt: null,
+  activeRingingAlarm: null,
+  lastTriggeredMinute: '',
+  pomoInterval: null,
+  workoutPlayer: {
+    active: false,
+    routineId: null,
+    exIndex: 0,
+    isRest: false,
+    secondsLeft: 0,
+    paused: false,
+    timerId: null
+  },
+  breathPlayer: {
+    running: false,
+    mode: '4-7-8', // '4-7-8' | 'box'
+    phase: 'Ready',
+    secondsLeft: 0,
+    timerId: null
+  },
+  flashcardQuiz: {
+    deckId: null,
+    index: 0,
+    flipped: false
+  },
+
+  async init() {
+    await StorageEngine.init();
+    const loaded = await StorageEngine.load();
+    this.state = this.deepMerge(DEFAULT_STATE, loaded || {});
+    this.ensureDailyResets();
+    this.applyThemeAndLocale();
+    this.renderNavigation();
+    this.render();
+    this.startMasterClock();
+    this.setupInstallPrompt();
+
+    // Smooth 1.8s splash fade out (GPU composited, never blocks)
+    const bar = document.getElementById('splash-bar');
+    if (bar) setTimeout(() => { bar.style.width = '100%'; }, 120);
+    setTimeout(() => {
+      const splash = document.getElementById('splash-screen');
+      if (splash) {
+        splash.classList.add('splash-hidden');
+        setTimeout(() => { splash.style.display = 'none'; }, 700);
+      }
+    }, 1500);
+  },
+
+  deepMerge(target, source) {
+    if (typeof target !== 'object' || target === null) return source !== undefined ? source : target;
+    if (Array.isArray(target)) return Array.isArray(source) ? source : target;
+    const output = { ...target };
+    if (typeof source === 'object' && source !== null) {
+      Object.keys(source).forEach((key) => {
+        if (key in target) {
+          output[key] = this.deepMerge(target[key], source[key]);
+        } else {
+          output[key] = source[key];
+        }
+      });
+    }
+    return output;
+  },
+
+  ensureDailyResets() {
+    const today = getTodayKey();
+    if (this.state.spiritual.islam.date !== today) {
+      this.state.spiritual.islam.date = today;
+      this.state.spiritual.islam.prayers.forEach((p) => { p.status = 'Pending'; });
+    }
+    if (!this.state.screenTime.meeSecondsByDate[today]) {
+      this.state.screenTime.meeSecondsByDate[today] = 0;
+    }
+    this.state.screenTime.apps.forEach((a) => {
+      if (a.date !== today) {
+        a.date = today;
+        a.minutesToday = 0;
+      }
+    });
+  },
+
+  async save() {
+    await StorageEngine.save(this.state);
+  },
+
+  t(key) {
+    const lang = this.state.settings.language || 'en';
+    const primary = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+    if (this.state.settings.bilingual && lang !== 'en') {
+      const secondary = I18N.en[key] || '';
+      return secondary && secondary !== primary ? `${primary} / ${secondary}` : primary;
+    }
+    if (this.state.settings.bilingual && lang === 'en') {
+      const secondary = I18N.bn[key] || '';
+      return secondary ? `${primary} • ${secondary}` : primary;
+    }
+    return primary;
+  },
+
+  applyThemeAndLocale() {
+    const { theme, language } = this.state.settings;
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('lang', language);
+    document.documentElement.setAttribute('dir', language === 'ar' ? 'rtl' : 'ltr');
+
+    const metaTheme = document.getElementById('meta-theme-color');
+    if (metaTheme) {
+      metaTheme.content = theme === 'orange' ? '#6b2b08' : theme === 'bw' ? '#09090b' : '#0d5c3b';
+    }
+
+    if (language === 'bn') {
+      document.documentElement.style.setProperty('--font-active', 'var(--font-bangla)');
+      document.body.classList.add('font-bn');
+    } else {
+      document.documentElement.style.setProperty('--font-active', 'var(--font-latin)');
+      document.body.classList.remove('font-bn');
+    }
+
+    const langSel = document.getElementById('header-lang-select');
+    if (langSel) langSel.value = language;
+
+    const nameEl = document.getElementById('header-user-name');
+    if (nameEl) nameEl.textContent = this.state.profile.name.trim() || 'You';
+
+    const avatarWrap = document.getElementById('header-avatar-wrap');
+    if (avatarWrap) {
+      if (this.state.profile.avatarDataUrl) {
+        avatarWrap.innerHTML = `<img src="${this.state.profile.avatarDataUrl}" alt="Avatar" class="w-full h-full object-cover" />`;
+      } else {
+        avatarWrap.innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
+      }
+    }
+  },
+
+  setLanguage(lang) {
+    this.state.settings.language = lang;
+    this.save();
+    this.applyThemeAndLocale();
+    this.renderNavigation();
+    this.render();
+  },
+
+  setTheme(theme) {
+    this.state.settings.theme = theme;
+    this.save();
+    this.applyThemeAndLocale();
+    this.render();
+    this.toast('Theme updated');
+  },
+
+  navigate(tab) {
+    this.state.activeTab = tab;
+    this.save();
+    this.renderNavigation();
+    this.render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  },
+
+  toast(msg) {
+    const box = document.getElementById('toast-box');
+    const txt = document.getElementById('toast-text');
+    if (!box || !txt) return;
+    txt.textContent = msg;
+    box.classList.remove('opacity-0', 'translate-y-3');
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => {
+      box.classList.add('opacity-0', 'translate-y-3');
+    }, 2600);
+  },
+
+  openModal(title, html) {
+    document.getElementById('modal-title').textContent = title;
+    document.getElementById('modal-body').innerHTML = html;
+    const bd = document.getElementById('modal-backdrop');
+    bd.classList.remove('hidden');
+    bd.classList.add('flex');
+  },
+
+  closeModal() {
+    const bd = document.getElementById('modal-backdrop');
+    bd.classList.add('hidden');
+    bd.classList.remove('flex');
+  },
+
+  setupInstallPrompt() {
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      this.deferredInstallPrompt = e;
+      document.getElementById('pwa-install-btn-desktop')?.classList.remove('hidden');
+      document.getElementById('pwa-install-btn-mobile')?.classList.remove('hidden');
+    });
+  },
+
+  async triggerInstall() {
+    if (this.deferredInstallPrompt) {
+      this.deferredInstallPrompt.prompt();
+      await this.deferredInstallPrompt.userChoice;
+      this.deferredInstallPrompt = null;
+      document.getElementById('pwa-install-btn-desktop')?.classList.add('hidden');
+      document.getElementById('pwa-install-btn-mobile')?.classList.add('hidden');
+    } else {
+      this.openModal('Install Mee Offline App', `
+        <div class="space-y-3 text-sm opacity-90">
+          <p><strong>Android / Chrome / Edge:</strong> Open your browser menu (three dots) and tap <em>"Install App"</em> or <em>"Add to Home Screen"</em>.</p>
+          <p><strong>iPhone / iPad (Safari):</strong> Tap the <em>Share</em> icon at the bottom of Safari, scroll down, and tap <em>"Add to Home Screen"</em>.</p>
+          <p class="text-xs opacity-75">Once added, Mee launches fullscreen offline without browser bars and retains all IndexedDB data permanently.</p>
+        </div>
+      `);
+    }
+  },
+
+  /* ==========================================================================
+     MASTER 1-SECOND CLOCK (LIVE SCREEN TIME, ALARMS, RECOVERY COUNTERS)
+     ========================================================================== */
+  startMasterClock() {
+    setInterval(() => {
+      const today = getTodayKey();
+      this.state.screenTime.meeSecondsByDate[today] = (this.state.screenTime.meeSecondsByDate[today] || 0) + 1;
+
+      const secTotal = this.state.screenTime.meeSecondsByDate[today];
+      const mins = Math.floor(secTotal / 60);
+      const secs = secTotal % 60;
+      const sidebarTimer = document.getElementById('sidebar-live-timer');
+      if (sidebarTimer) sidebarTimer.textContent = `${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+
+      const screenViewLive = document.getElementById('live-mee-screentime');
+      if (screenViewLive) screenViewLive.textContent = `${mins}m ${String(secs).padStart(2, '0')}s`;
+
+      // Update live addiction recovery tickers if visible
+      document.querySelectorAll('[data-habit-start]').forEach((el) => {
+        const start = Number(el.getAttribute('data-habit-start'));
+        if (start) el.textContent = this.formatDurationDetailed(Date.now() - start);
+      });
+
+      // Periodic autosave every 15 seconds
+      if (secTotal % 15 === 0) this.save();
+
+      // Check Alarms & Waqt Prayer Alarms
+      this.checkAlarms();
+    }, 1000);
+  },
+
+  checkAlarms() {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const currentHHMM = `${hh}:${mm}`;
+    const minuteStamp = `${getTodayKey()}_${currentHHMM}`;
+
+    if (this.lastTriggeredMinute === minuteStamp || now.getSeconds() > 3) return;
+
+    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const todayDay = dayNames[now.getDay()];
+
+    // Check custom alarms
+    const matchedAlarm = this.state.alarms.find((a) => {
+      if (!a.enabled || a.time !== currentHHMM) return false;
+      if (!a.days || a.days.length === 0) return true;
+      return a.days.includes(todayDay);
+    });
+
+    if (matchedAlarm) {
+      this.lastTriggeredMinute = minuteStamp;
+      this.triggerAlarmRing(matchedAlarm.label || 'Mee Alarm', matchedAlarm.time, matchedAlarm.id);
+      return;
+    }
+
+    // Check Islamic Waqt alarms if selected
+    if (this.state.spiritual.religion === 'islam') {
+      const matchedPrayer = this.state.spiritual.islam.prayers.find((p) => p.alarm && p.time === currentHHMM);
+      if (matchedPrayer) {
+        this.lastTriggeredMinute = minuteStamp;
+        this.triggerAlarmRing(`${matchedPrayer.name} Prayer Time`, matchedPrayer.time, null);
+      }
+    }
+  },
+
+  triggerAlarmRing(label, timeStr, alarmId) {
+    this.activeRingingAlarm = { label, time: timeStr, id: alarmId };
+    document.getElementById('ringing-alarm-title').textContent = label;
+    document.getElementById('ringing-alarm-time').textContent = timeStr;
+    document.getElementById('alarm-ringing-banner').classList.remove('hidden');
+    SoundEngine.startAlarmLoop();
+
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try {
+        new Notification('Mee Alarm', { body: `${label} (${timeStr})` });
+      } catch {}
+    }
+  },
+
+  dismissActiveAlarm() {
+    SoundEngine.stopAlarmLoop();
+    document.getElementById('alarm-ringing-banner').classList.add('hidden');
+    this.activeRingingAlarm = null;
+  },
+
+  snoozeActiveAlarm() {
+    const current = this.activeRingingAlarm;
+    this.dismissActiveAlarm();
+    if (!current) return;
+    const d = new Date(Date.now() + 5 * 60000);
+    const snoozeTime = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    this.state.alarms.push({
+      id: 'al_' + Date.now(),
+      time: snoozeTime,
+      label: `${current.label} (Snoozed)`,
+      days: [],
+      enabled: true
+    });
+    this.save();
+    this.toast(`Snoozed until ${snoozeTime}`);
+    if (this.state.activeTab === 'home') this.render();
+  },
+
+  /* ==========================================================================
+     NAVIGATION RENDERER (CUSTOM INLINE SVG ICONS ONLY)
+     ========================================================================== */
+  getNavItems() {
+    return [
+      {
+        id: 'home',
+        label: this.t('navHome'),
+        icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`
+      },
+      {
+        id: 'study',
+        label: this.t('navStudy'),
+        icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`
+      },
+      {
+        id: 'health',
+        label: this.t('navHealth'),
+        icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`
+      },
+      {
+        id: 'prayer',
+        label: this.t('navPrayer'),
+        icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`
+      },
+      {
+        id: 'therapy',
+        label: this.t('navTherapy'),
+        icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`
+      },
+      {
+        id: 'screen',
+        label: this.t('navScreen'),
+        icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`
+      },
+      {
+        id: 'profile',
+        label: this.t('navProfile'),
+        icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`
+      },
+      {
+        id: 'settings',
+        label: this.t('navSettings'),
+        icon: `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`
+      }
+    ];
+  },
+
+  renderNavigation() {
+    const items = this.getNavItems();
+    const active = this.state.activeTab;
+
+    const desktopNav = document.getElementById('desktop-nav');
+    if (desktopNav) {
+      desktopNav.innerHTML = items.map((item) => {
+        const isAct = item.id === active;
+        return `
+          <button onclick="App.navigate('${item.id}')"
+            class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${isAct ? 'btn-accent' : 'hover:bg-white/10 text-white/85'}">
+            ${item.icon}
+            <span class="truncate">${item.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    const mobileNav = document.getElementById('mobile-nav');
+    if (mobileNav) {
+      mobileNav.innerHTML = items.map((item) => {
+        const isAct = item.id === active;
+        return `
+          <button onclick="App.navigate('${item.id}')"
+            class="flex flex-col items-center justify-center px-3 py-1.5 rounded-xl text-[11px] font-semibold shrink-0 transition-all ${isAct ? 'btn-accent' : 'text-white/80'}">
+            ${item.icon}
+            <span class="mt-0.5 whitespace-nowrap">${item.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+  },
+
+  /* ==========================================================================
+     MAIN VIEW ROUTER
+     ========================================================================== */
+  render() {
+    const tab = this.state.activeTab;
+    const items = this.getNavItems();
+    const currentItem = items.find((i) => i.id === tab);
+    document.getElementById('header-page-title').textContent = currentItem ? currentItem.label : 'Mee';
+
+    const now = new Date();
+    document.getElementById('header-date-subtitle').textContent = now.toLocaleDateString(undefined, {
+      weekday: 'long', year: 'numeric', month: 'short', day: 'numeric'
+    });
+
+    const container = document.getElementById('app-view');
+    if (!container) return;
+
+    let html = '';
+    switch (tab) {
+      case 'home': html = this.renderHomeView(); break;
+      case 'study': html = this.renderStudyView(); break;
+      case 'health': html = this.renderHealthView(); break;
+      case 'prayer': html = this.renderPrayerView(); break;
+      case 'therapy': html = this.renderTherapyView(); break;
+      case 'screen': html = this.renderScreenTimeView(); break;
+      case 'profile': html = this.renderProfileView(); break;
+      case 'settings': html = this.renderSettingsView(); break;
+      default: html = this.renderHomeView();
+    }
+    container.innerHTML = `<div class="view-panel space-y-4">${html}</div>`;
+  },
+
+  /* ==========================================================================
+     MODULE 1: HOME / COMMAND CENTER + DAILY TASKS & REAL ALARM SYSTEM
+     ========================================================================== */
+  renderHomeView() {
+    const today = getTodayKey();
+    const tasks = this.state.tasks;
+    const completedCount = tasks.filter((t) => t.completed).length;
+
+    const focusToday = this.state.study.pomodoro.logs
+      .filter((l) => l.date === today)
+      .reduce((acc, l) => acc + l.minutes, 0);
+
+    const waterToday = this.state.health.waterByDate[today] || 0;
+    const meeMins = Math.floor((this.state.screenTime.meeSecondsByDate[today] || 0) / 60);
+    const appMins = this.state.screenTime.apps.reduce((a, b) => a + (b.minutesToday || 0), 0);
+
+    let bestStreakDays = 0;
+    this.state.therapy.habits.forEach((h) => {
+      const days = Math.floor((Date.now() - h.startTimestamp) / 86400000);
+      if (days > bestStreakDays) bestStreakDays = days;
+    });
+
+    // Filter tasks
+    const { search, status, category } = this.state.taskFilter;
+    const categories = ['All', ...new Set(tasks.map((t) => t.category).filter(Boolean))];
+    const filteredTasks = tasks.filter((t) => {
+      const matchSearch = !search || t.title.toLowerCase().includes(search.toLowerCase());
+      const matchStatus = status === 'all' || (status === 'done' ? t.completed : !t.completed);
+      const matchCat = category === 'all' || category === 'All' || t.category === category;
+      return matchSearch && matchStatus && matchCat;
+    });
+
+    const userName = this.state.profile.name.trim();
+    const hour = new Date().getHours();
+    const greeting = hour < 12 ? 'Good Morning' : hour < 18 ? 'Good Afternoon' : 'Good Evening';
+
+    return `
+      <!-- Welcome & Quick KPIs -->
+      <div class="liquid-glass p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-xs uppercase tracking-widest opacity-75">${greeting}${userName ? ', ' + this.escapeHtml(userName) : ''}</p>
+            <h3 class="text-2xl font-bold mt-0.5">${this.t('commandCenter')}</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="App.openAddTaskModal()" class="btn-accent px-4 py-2 text-xs flex items-center gap-1.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>${this.t('addTask')}</span>
+            </button>
+            <button onclick="App.openAddAlarmModal()" class="liquid-pill px-4 py-2 text-xs font-bold flex items-center gap-1.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
+              <span>${this.t('addAlarm')}</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5 Summary Tiles -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-4">
+          <div class="liquid-pill p-3.5">
+            <p class="text-[11px] uppercase tracking-wider opacity-70">${this.t('tasksDone')}</p>
+            <p class="text-xl font-bold mt-1">${completedCount} / ${tasks.length}</p>
+          </div>
+          <div class="liquid-pill p-3.5 cursor-pointer" onclick="App.navigate('study')">
+            <p class="text-[11px] uppercase tracking-wider opacity-70">${this.t('focusMinutes')}</p>
+            <p class="text-xl font-bold mt-1">${focusToday}m</p>
+          </div>
+          <div class="liquid-pill p-3.5 cursor-pointer" onclick="App.navigate('health')">
+            <p class="text-[11px] uppercase tracking-wider opacity-70">${this.t('waterToday')}</p>
+            <p class="text-xl font-bold mt-1">${waterToday} ml</p>
+          </div>
+          <div class="liquid-pill p-3.5 cursor-pointer" onclick="App.navigate('therapy')">
+            <p class="text-[11px] uppercase tracking-wider opacity-70">${this.t('cleanDays')}</p>
+            <p class="text-xl font-bold mt-1">${bestStreakDays}d</p>
+          </div>
+          <div class="liquid-pill p-3.5 col-span-2 sm:col-span-1 cursor-pointer" onclick="App.navigate('screen')">
+            <p class="text-[11px] uppercase tracking-wider opacity-70">${this.t('screenToday')}</p>
+            <p class="text-xl font-bold mt-1">${meeMins + appMins}m</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TWO-COLUMN TASKS & ALARMS -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- DAILY TASKS & SUBTASKS (7 cols) -->
+        <div class="lg:col-span-7 liquid-glass p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-lg font-bold flex items-center gap-2">
+              <svg class="w-5 h-5" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span>${this.t('dailyTasks')}</span>
+            </h4>
+            <button onclick="App.openAddTaskModal()" class="btn-accent px-3 py-1.5 text-xs">+ ${this.t('addTask')}</button>
+          </div>
+
+          <!-- Search & Filter Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input type="text" value="${this.escapeHtml(search)}" oninput="App.updateTaskFilter('search', this.value)" placeholder="Search tasks..." class="glass-input text-xs" />
+            <select onchange="App.updateTaskFilter('status', this.value)" class="glass-input text-xs">
+              <option value="all" ${status === 'all' ? 'selected' : ''}>All Status</option>
+              <option value="pending" ${status === 'pending' ? 'selected' : ''}>Pending</option>
+              <option value="done" ${status === 'done' ? 'selected' : ''}>Completed</option>
+            </select>
+            <select onchange="App.updateTaskFilter('category', this.value)" class="glass-input text-xs">
+              ${categories.map((c) => `<option value="${this.escapeHtml(c)}" ${category === c ? 'selected' : ''}>${this.escapeHtml(c)}</option>`).join('')}
+            </select>
+          </div>
+
+          <!-- Task List -->
+          <div class="space-y-2.5">
+            ${filteredTasks.length === 0 ? `
+              <div class="liquid-pill p-6 text-center opacity-75 text-sm">
+                No tasks match your view. Tap <strong>+ ${this.t('addTask')}</strong> to organize your day.
+              </div>
+            ` : filteredTasks.map((task) => {
+              const prioColor = task.priority === 'High' ? 'text-rose-300 border-rose-300/40' : task.priority === 'Medium' ? 'text-amber-300 border-amber-300/40' : 'text-emerald-300 border-emerald-300/40';
+              return `
+                <div class="liquid-pill p-3.5 space-y-2.5">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-start gap-3 min-w-0">
+                      <button onclick="App.toggleTask('${task.id}')" class="mt-0.5 w-5 h-5 rounded-md border border-white/40 flex items-center justify-center shrink-0 ${task.completed ? 'btn-accent' : ''}" aria-label="Toggle Task">
+                        ${task.completed ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                      </button>
+                      <div class="min-w-0">
+                        <p class="font-bold text-sm sm:text-base break-words ${task.completed ? 'line-through opacity-55' : ''}">${this.escapeHtml(task.title)}</p>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px]">
+                          <span class="px-2 py-0.5 rounded-full border ${prioColor}">${task.priority}</span>
+                          ${task.category ? `<span class="px-2 py-0.5 rounded-full bg-white/10">${this.escapeHtml(task.category)}</span>` : ''}
+                          ${task.dueTime ? `<span class="opacity-75">Due: ${this.escapeHtml(task.dueTime)}</span>` : ''}
+                          ${task.recurring ? `<span class="px-2 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent);">Daily Habit</span>` : ''}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button onclick="App.openAddSubtaskModal('${task.id}')" class="p-1.5 rounded-lg hover:bg-white/10" title="Add Subtask">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                      </button>
+                      <button onclick="App.openEditTaskModal('${task.id}')" class="p-1.5 rounded-lg hover:bg-white/10" title="Edit Task">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                      </button>
+                      <button onclick="App.deleteTask('${task.id}')" class="p-1.5 rounded-lg hover:bg-rose-500/20 text-rose-300" title="Delete Task">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Subtasks -->
+                  ${task.subtasks && task.subtasks.length > 0 ? `
+                    <div class="pl-8 space-y-1.5 border-l border-white/15 ml-2.5">
+                      ${task.subtasks.map((st) => `
+                        <div class="flex items-center justify-between gap-2 text-xs">
+                          <button onclick="App.toggleSubtask('${task.id}', '${st.id}')" class="flex items-center gap-2 text-left min-w-0">
+                            <span class="w-3.5 h-3.5 rounded border border-white/40 flex items-center justify-center shrink-0 ${st.done ? 'btn-accent' : ''}">
+                              ${st.done ? '<svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                            </span>
+                            <span class="truncate ${st.done ? 'line-through opacity-55' : ''}">${this.escapeHtml(st.title)}</span>
+                          </button>
+                          <button onclick="App.deleteSubtask('${task.id}', '${st.id}')" class="opacity-60 hover:opacity-100 text-rose-300 px-1">x</button>
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- REAL ALARMING SYSTEM (5 cols) -->
+        <div class="lg:col-span-5 liquid-glass p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-lg font-bold flex items-center gap-2">
+              <svg class="w-5 h-5" style="color: var(--accent);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span>${this.t('alarms')}</span>
+            </h4>
+            <div class="flex items-center gap-1.5">
+              <button onclick="SoundEngine.playChime(); App.toast('Testing Web Audio Chime')" class="liquid-pill px-2.5 py-1.5 text-xs font-semibold">Test Sound</button>
+              <button onclick="App.openAddAlarmModal()" class="btn-accent px-3 py-1.5 text-xs">+ Alarm</button>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            ${this.state.alarms.length === 0 ? `
+              <div class="liquid-pill p-6 text-center opacity-75 text-sm">
+                No alarms configured. Add a wake-up, study, or medicine reminder with repeat days.
+              </div>
+            ` : this.state.alarms.map((al) => `
+              <div class="liquid-pill p-3.5 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="text-2xl font-bold tabular-nums tracking-tight">${this.escapeHtml(al.time)}</p>
+                  <p class="text-xs font-semibold truncate opacity-85">${this.escapeHtml(al.label || 'Alarm')}</p>
+                  <p class="text-[11px] opacity-65 mt-0.5">${al.days && al.days.length ? al.days.join(', ') : 'One-time'}</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button onclick="App.toggleAlarm('${al.id}')" class="px-3 py-1.5 rounded-full text-xs font-bold ${al.enabled ? 'btn-accent' : 'bg-white/10 opacity-60'}">
+                    ${al.enabled ? 'ON' : 'OFF'}
+                  </button>
+                  <button onclick="App.deleteAlarm('${al.id}')" class="p-1.5 rounded-lg hover:bg-rose-500/20 text-rose-300" aria-label="Delete Alarm">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  updateTaskFilter(key, val) {
+    this.state.taskFilter[key] = val;
+    this.render();
+  },
+
+  openAddTaskModal() {
+    this.openModal('New Task / Habit', `
+      <form onsubmit="App.submitNewTask(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Task Title</label>
+          <input name="title" required placeholder="e.g., Complete Physics Chapter 4" class="glass-input" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Category</label>
+            <input name="category" placeholder="Study, Personal, Health" class="glass-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Priority</label>
+            <select name="priority" class="glass-input">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 items-center">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Due Time (Optional)</label>
+            <input type="time" name="dueTime" class="glass-input" />
+          </div>
+          <label class="flex items-center gap-2 text-xs font-semibold pt-4 cursor-pointer">
+            <input type="checkbox" name="recurring" class="w-4 h-4 accent-emerald-400" />
+            <span>Recurring Daily Habit</span>
+          </label>
+        </div>
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Save Task</button>
+      </form>
+    `);
+  },
+
+  submitNewTask(e) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    this.state.tasks.unshift({
+      id: 'tk_' + Date.now(),
+      title: String(fd.get('title') || '').trim(),
+      category: String(fd.get('category') || 'General').trim(),
+      priority: String(fd.get('priority') || 'Medium'),
+      dueTime: String(fd.get('dueTime') || ''),
+      recurring: fd.get('recurring') === 'on',
+      completed: false,
+      subtasks: []
+    });
+    this.save();
+    this.closeModal();
+    this.render();
+    this.toast('Task added');
+  },
+
+  openEditTaskModal(id) {
+    const task = this.state.tasks.find((t) => t.id === id);
+    if (!task) return;
+    this.openModal('Edit Task', `
+      <form onsubmit="App.submitEditTask(event, '${id}')" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Task Title</label>
+          <input name="title" required value="${this.escapeHtml(task.title)}" class="glass-input" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Category</label>
+            <input name="category" value="${this.escapeHtml(task.category || '')}" class="glass-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Priority</label>
+            <select name="priority" class="glass-input">
+              <option value="High" ${task.priority === 'High' ? 'selected' : ''}>High</option>
+              <option value="Medium" ${task.priority === 'Medium' ? 'selected' : ''}>Medium</option>
+              <option value="Low" ${task.priority === 'Low' ? 'selected' : ''}>Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 items-center">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Due Time</label>
+            <input type="time" name="dueTime" value="${this.escapeHtml(task.dueTime || '')}" class="glass-input" />
+          </div>
+          <label class="flex items-center gap-2 text-xs font-semibold pt-4 cursor-pointer">
+            <input type="checkbox" name="recurring" ${task.recurring ? 'checked' : ''} class="w-4 h-4" />
+            <span>Recurring Daily Habit</span>
+          </label>
+        </div>
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Update Task</button>
+      </form>
+    `);
+  },
+
+  submitEditTask(e, id) {
+    e.preventDefault();
+    const task = this.state.tasks.find((t) => t.id === id);
+    if (!task) return;
+    const fd = new FormData(e.target);
+    task.title = String(fd.get('title') || '').trim();
+    task.category = String(fd.get('category') || 'General').trim();
+    task.priority = String(fd.get('priority') || 'Medium');
+    task.dueTime = String(fd.get('dueTime') || '');
+    task.recurring = fd.get('recurring') === 'on';
+    this.save();
+    this.closeModal();
+    this.render();
+    this.toast('Task updated');
+  },
+
+  toggleTask(id) {
+    const t = this.state.tasks.find((x) => x.id === id);
+    if (t) {
+      t.completed = !t.completed;
+      if (t.completed) SoundEngine.playClick();
+      this.save();
+      this.render();
+    }
+  },
+
+  deleteTask(id) {
+    this.state.tasks = this.state.tasks.filter((x) => x.id !== id);
+    this.save();
+    this.render();
+    this.toast('Task removed');
+  },
+
+  openAddSubtaskModal(taskId) {
+    this.openModal('Add Subtask', `
+      <form onsubmit="App.submitSubtask(event, '${taskId}')" class="space-y-3">
+        <input name="title" required placeholder="Subtask step..." class="glass-input" />
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Add Subtask</button>
+      </form>
+    `);
+  },
+
+  submitSubtask(e, taskId) {
+    e.preventDefault();
+    const task = this.state.tasks.find((t) => t.id === taskId);
+    if (!task) return;
+    const title = String(new FormData(e.target).get('title') || '').trim();
+    if (!title) return;
+    task.subtasks = task.subtasks || [];
+    task.subtasks.push({ id: 'st_' + Date.now(), title, done: false });
+    this.save();
+    this.closeModal();
+    this.render();
+  },
+
+  toggleSubtask(taskId, subId) {
+    const task = this.state.tasks.find((t) => t.id === taskId);
+    const st = task?.subtasks?.find((s) => s.id === subId);
+    if (st) {
+      st.done = !st.done;
+      SoundEngine.playClick();
+      this.save();
+      this.render();
+    }
+  },
+
+  deleteSubtask(taskId, subId) {
+    const task = this.state.tasks.find((t) => t.id === taskId);
+    if (task && task.subtasks) {
+      task.subtasks = task.subtasks.filter((s) => s.id !== subId);
+      this.save();
+      this.render();
+    }
+  },
+
+  openAddAlarmModal() {
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    this.openModal('Create Alarm', `
+      <form onsubmit="App.submitNewAlarm(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Time</label>
+          <input type="time" name="time" required value="07:00" class="glass-input text-lg font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Label</label>
+          <input name="label" placeholder="e.g., Morning Study Session" class="glass-input" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1.5">Repeat Days (Leave empty for one-time)</label>
+          <div class="flex flex-wrap gap-1.5">
+            ${days.map((d) => `
+              <label class="liquid-pill px-2.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" name="days" value="${d}" class="accent-emerald-400" />
+                <span>${d}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Save Alarm</button>
+      </form>
+    `);
+  },
+
+  submitNewAlarm(e) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const time = String(fd.get('time') || '07:00');
+    const label = String(fd.get('label') || 'Mee Alarm').trim();
+    const days = fd.getAll('days').map(String);
+    this.state.alarms.push({
+      id: 'al_' + Date.now(),
+      time,
+      label,
+      days,
+      enabled: true
+    });
+    this.save();
+    this.closeModal();
+    this.render();
+    this.toast(`Alarm set for ${time}`);
+  },
+
+  toggleAlarm(id) {
+    const al = this.state.alarms.find((a) => a.id === id);
+    if (al) {
+      al.enabled = !al.enabled;
+      this.save();
+      this.render();
+    }
+  },
+
+  deleteAlarm(id) {
+    this.state.alarms = this.state.alarms.filter((a) => a.id !== id);
+    this.save();
+    this.render();
+    this.toast('Alarm deleted');
+  },
+
+  /* ==========================================================================
+     MODULE 3: STUDY PLUS SUITE (POMODORO, SYLLABUS, EXAMS, 3D FLASHCARDS, GPA)
+     ========================================================================== */
+  renderStudyView() {
+    const st = this.state.study;
+    const subTabs = [
+      { id: 'pomodoro', label: 'Focus Timer' },
+      { id: 'syllabus', label: 'Syllabus Tracker' },
+      { id: 'exams', label: 'Exams & Deadlines' },
+      { id: 'flashcards', label: '3D Flashcards' },
+      { id: 'timetable', label: 'Timetable & GPA' }
+    ];
+
+    let bodyHtml = '';
+    if (st.subTab === 'pomodoro') bodyHtml = this.renderPomodoroSection();
+    else if (st.subTab === 'syllabus') bodyHtml = this.renderSyllabusSection();
+    else if (st.subTab === 'exams') bodyHtml = this.renderExamsSection();
+    else if (st.subTab === 'flashcards') bodyHtml = this.renderFlashcardsSection();
+    else bodyHtml = this.renderTimetableGpaSection();
+
+    return `
+      <div class="liquid-glass p-2 flex flex-wrap gap-1.5">
+        ${subTabs.map((t) => `
+          <button onclick="App.setStudySubTab('${t.id}')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${st.subTab === t.id ? 'btn-accent' : 'hover:bg-white/10'}">
+            ${t.label}
+          </button>
+        `).join('')}
+      </div>
+      ${bodyHtml}
+    `;
+  },
+
+  setStudySubTab(id) {
+    this.state.study.subTab = id;
+    this.save();
+    this.render();
+  },
+
+  renderPomodoroSection() {
+    const p = this.state.study.pomodoro;
+    const mins = Math.floor(p.secondsLeft / 60);
+    const secs = p.secondsLeft % 60;
+    const totalSecs = (p.mode === 'work' ? p.workMins : p.breakMins) * 60;
+    const pct = Math.max(0, Math.min(100, ((totalSecs - p.secondsLeft) / Math.max(1, totalSecs)) * 100));
+    const today = getTodayKey();
+    const todayLogs = p.logs.filter((l) => l.date === today);
+
+    return `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 liquid-glass p-6 flex flex-col items-center text-center space-y-4">
+          <div class="flex items-center gap-2">
+            <button onclick="App.switchPomoMode('work')" class="px-4 py-1.5 rounded-full text-xs font-bold ${p.mode === 'work' ? 'btn-accent' : 'liquid-pill'}">Deep Focus (${p.workMins}m)</button>
+            <button onclick="App.switchPomoMode('break')" class="px-4 py-1.5 rounded-full text-xs font-bold ${p.mode === 'break' ? 'btn-accent' : 'liquid-pill'}">Rest Break (${p.breakMins}m)</button>
+          </div>
+
+          <!-- Circular SVG Timer Ring -->
+          <div class="relative w-56 h-56 flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,0.16)" stroke-width="8" fill="none" />
+              <circle cx="60" cy="60" r="52" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" fill="none"
+                stroke-dasharray="326.7" stroke-dashoffset="${326.7 - (326.7 * pct) / 100}" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="pomo-display" class="text-5xl font-bold tabular-nums tracking-tight">${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}</span>
+              <span class="text-xs uppercase tracking-widest opacity-75 mt-1">${p.mode === 'work' ? 'Focusing' : 'Recharging'}</span>
+            </div>
+          </div>
+
+          <div class="w-full max-w-xs">
+            <input type="text" value="${this.escapeHtml(p.subjectTag)}" onchange="App.state.study.pomodoro.subjectTag=this.value; App.save();" placeholder="Subject / Topic Tag" class="glass-input text-center text-xs" />
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button onclick="App.togglePomoTimer()" class="btn-accent px-6 py-2.5 text-sm">
+              ${p.running ? 'Pause' : 'Start Focus'}
+            </button>
+            <button onclick="App.resetPomoTimer()" class="liquid-pill px-4 py-2.5 text-sm font-bold">Reset</button>
+          </div>
+
+          <!-- Custom Duration Controls -->
+          <div class="grid grid-cols-2 gap-3 w-full max-w-sm pt-2 border-t border-white/15 text-xs">
+            <div>
+              <label class="block opacity-75 mb-1">Focus Mins</label>
+              <input type="number" min="1" max="180" value="${p.workMins}" onchange="App.updatePomoDurations(this.value, null)" class="glass-input text-center" />
+            </div>
+            <div>
+              <label class="block opacity-75 mb-1">Break Mins</label>
+              <input type="number" min="1" max="60" value="${p.breakMins}" onchange="App.updatePomoDurations(null, this.value)" class="glass-input text-center" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Focus Session Logs -->
+        <div class="lg:col-span-5 liquid-glass p-5 space-y-3">
+          <h4 class="text-lg font-bold">Today's Focus Sessions</h4>
+          <p class="text-xs opacity-75">Completed Pomodoro sessions are automatically logged offline.</p>
+          <div class="space-y-2 max-h-80 overflow-y-auto">
+            ${todayLogs.length === 0 ? `
+              <div class="liquid-pill p-5 text-center text-xs opacity-75">No completed sessions yet today. Complete a timer cycle to log it here.</div>
+            ` : todayLogs.slice().reverse().map((l) => `
+              <div class="liquid-pill p-3 flex items-center justify-between text-xs">
+                <span class="font-bold">${this.escapeHtml(l.subject || 'Focus Session')}</span>
+                <span class="px-2.5 py-1 rounded-full font-bold" style="background: var(--accent-soft); color: var(--accent);">+${l.minutes} mins</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  switchPomoMode(mode) {
+    clearInterval(this.pomoInterval);
+    const p = this.state.study.pomodoro;
+    p.running = false;
+    p.mode = mode;
+    p.secondsLeft = (mode === 'work' ? p.workMins : p.breakMins) * 60;
+    this.save();
+    this.render();
+  },
+
+  updatePomoDurations(workVal, breakVal) {
+    const p = this.state.study.pomodoro;
+    if (workVal !== null) p.workMins = Math.max(1, Math.min(180, Number(workVal) || 25));
+    if (breakVal !== null) p.breakMins = Math.max(1, Math.min(60, Number(breakVal) || 5));
+    if (!p.running) {
+      p.secondsLeft = (p.mode === 'work' ? p.workMins : p.breakMins) * 60;
+    }
+    this.save();
+    this.render();
+  },
+
+  togglePomoTimer() {
+    const p = this.state.study.pomodoro;
+    if (p.running) {
+      p.running = false;
+      clearInterval(this.pomoInterval);
+      this.save();
+      this.render();
+      return;
+    }
+    p.running = true;
+    this.save();
+    this.render();
+    clearInterval(this.pomoInterval);
+    this.pomoInterval = setInterval(() => {
+      if (!this.state.study.pomodoro.running) {
+        clearInterval(this.pomoInterval);
+        return;
+      }
+      if (this.state.study.pomodoro.secondsLeft > 0) {
+        this.state.study.pomodoro.secondsLeft -= 1;
+        const disp = document.getElementById('pomo-display');
+        if (disp) {
+          const m = Math.floor(this.state.study.pomodoro.secondsLeft / 60);
+          const s = this.state.study.pomodoro.secondsLeft % 60;
+          disp.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+      } else {
+        clearInterval(this.pomoInterval);
+        this.state.study.pomodoro.running = false;
+        SoundEngine.playChime();
+        if (this.state.study.pomodoro.mode === 'work') {
+          this.state.study.pomodoro.logs.push({
+            date: getTodayKey(),
+            minutes: this.state.study.pomodoro.workMins,
+            subject: this.state.study.pomodoro.subjectTag || 'Focus'
+          });
+          this.toast(`Logged ${this.state.study.pomodoro.workMins} mins of focus!`);
+          this.switchPomoMode('break');
+        } else {
+          this.toast('Break complete! Ready for next focus round.');
+          this.switchPomoMode('work');
+        }
+      }
+    }, 1000);
+  },
+
+  resetPomoTimer() {
+    clearInterval(this.pomoInterval);
+    const p = this.state.study.pomodoro;
+    p.running = false;
+    p.secondsLeft = (p.mode === 'work' ? p.workMins : p.breakMins) * 60;
+    this.save();
+    this.render();
+  },
+
+  renderSyllabusSection() {
+    const subjects = this.state.study.subjects;
+    let totalChapters = 0;
+    let doneChapters = 0;
+    subjects.forEach((s) => {
+      totalChapters += s.chapters.length;
+      doneChapters += s.chapters.filter((c) => c.done).length;
+    });
+    const overallPct = totalChapters ? Math.round((doneChapters / totalChapters) * 100) : 0;
+
+    return `
+      <div class="liquid-glass p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h4 class="text-lg font-bold">Subject & Chapter Syllabus Tracker</h4>
+            <p class="text-xs opacity-75">Overall Completion: <strong>${overallPct}%</strong> (${doneChapters}/${totalChapters} chapters)</p>
+          </div>
+          <button onclick="App.openAddSubjectModal()" class="btn-accent px-4 py-2 text-xs">+ Add Subject</button>
+        </div>
+
+        <div class="w-full h-2.5 rounded-full bg-white/15 overflow-hidden">
+          <div class="h-full transition-all duration-500 rounded-full" style="width: ${overallPct}%; background: var(--accent);"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${subjects.length === 0 ? `
+            <div class="md:col-span-2 liquid-pill p-6 text-center text-sm opacity-75">
+              No subjects added yet. Click <strong>+ Add Subject</strong> to build your syllabus checklist.
+            </div>
+          ` : subjects.map((sub) => {
+            const subDone = sub.chapters.filter((c) => c.done).length;
+            const subPct = sub.chapters.length ? Math.round((subDone / sub.chapters.length) * 100) : 0;
+            return `
+              <div class="liquid-pill p-4 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h5 class="font-bold text-base">${this.escapeHtml(sub.name)}</h5>
+                    <p class="text-xs opacity-75">${subDone}/${sub.chapters.length} chapters (${subPct}%)</p>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="App.openAddChapterModal('${sub.id}')" class="btn-accent px-2.5 py-1 text-xs">+ Chapter</button>
+                    <button onclick="App.deleteSubject('${sub.id}')" class="p-1.5 text-rose-300 hover:bg-rose-500/20 rounded-lg">x</button>
+                  </div>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+                  <div class="h-full rounded-full" style="width: ${subPct}%; background: var(--accent);"></div>
+                </div>
+                <div class="space-y-1.5 max-h-48 overflow-y-auto">
+                  ${sub.chapters.length === 0 ? `<p class="text-xs opacity-60">No chapters yet.</p>` : sub.chapters.map((ch) => `
+                    <div class="flex items-center justify-between gap-2 text-xs py-1 border-b border-white/10">
+                      <button onclick="App.toggleChapter('${sub.id}', '${ch.id}')" class="flex items-center gap-2 text-left min-w-0">
+                        <span class="w-4 h-4 rounded border border-white/40 flex items-center justify-center shrink-0 ${ch.done ? 'btn-accent' : ''}">
+                          ${ch.done ? '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+                        </span>
+                        <span class="truncate ${ch.done ? 'line-through opacity-55' : ''}">${this.escapeHtml(ch.title)}</span>
+                      </button>
+                      <button onclick="App.deleteChapter('${sub.id}', '${ch.id}')" class="text-rose-300 opacity-70 hover:opacity-100">x</button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  },
+
+  openAddSubjectModal() {
+    this.openModal('Add Subject', `
+      <form onsubmit="App.submitSubject(event)" class="space-y-3">
+        <input name="name" required placeholder="e.g., Higher Mathematics / Biology" class="glass-input" />
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Create Subject</button>
+      </form>
+    `);
+  },
+
+  submitSubject(e) {
+    e.preventDefault();
+    const name = String(new FormData(e.target).get('name') || '').trim();
+    if (!name) return;
+    this.state.study.subjects.push({ id: 'sub_' + Date.now(), name, chapters: [] });
+    this.save();
+    this.closeModal();
+    this.render();
+  },
+
+  deleteSubject(id) {
+    this.state.study.subjects = this.state.study.subjects.filter((s) => s.id !== id);
+    this.save();
+    this.render();
+  },
+
+  openAddChapterModal(subId) {
+    this.openModal('Add Chapter', `
+      <form onsubmit="App.submitChapter(event, '${subId}')" class="space-y-3">
+        <input name="title" required placeholder="e.g., Chapter 1: Vectors" class="glass-input" />
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Add Chapter</button>
+      </form>
+    `);
+  },
+
+  submitChapter(e, subId) {
+    e.preventDefault();
+    const sub = this.state.study.subjects.find((s) => s.id === subId);
+    if (!sub) return;
+    const title = String(new FormData(e.target).get('title') || '').trim();
+    if (!title) return;
+    sub.chapters.push({ id: 'ch_' + Date.now(), title, done: false });
+    this.save();
+    this.closeModal();
+    this.render();
+  },
+
+  toggleChapter(subId, chId) {
+    const sub = this.state.study.subjects.find((s) => s.id === subId);
+    const ch = sub?.chapters.find((c) => c.id === chId);
+    if (ch) {
+      ch.done = !ch.done;
+      SoundEngine.playClick();
+      this.save();
+      this.render();
+    }
+  },
+
+  deleteChapter(subId, chId) {
+    const sub = this.state.study.subjects.find((s) => s.id === subId);
+    if (sub) {
+      sub.chapters = sub.chapters.filter((c) => c.id !== chId);
+      this.save();
+      this.render();
+    }
+  },
+
+  renderExamsSection() {
+    const exams = this.state.study.exams;
+    return `
+      <div class="liquid-glass p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="text-lg font-bold">Exam & Assignment Countdowns</h4>
+          <button onclick="App.openAddExamModal()" class="btn-accent px-4 py-2 text-xs">+ Add Exam / Deadline</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${exams.length === 0 ? `
+            <div class="md:col-span-2 liquid-pill p-6 text-center text-sm opacity-75">
+              No exams or assignment deadlines scheduled yet.
+            </div>
+          ` : exams.map((ex) => {
+            const diff = new Date(ex.datetime).getTime() - Date.now();
+            const isPast = diff <= 0;
+            const days = Math.max(0, Math.floor(diff / 86400000));
+            const hrs = Math.max(0, Math.floor((diff % 86400000) / 3600000));
+            const mins = Math.max(0, Math.floor((diff % 3600000) / 60000));
+            return `
+              <div class="liquid-pill p-4 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent);">${this.escapeHtml(ex.subject || 'Exam')}</span>
+                  <h5 class="font-bold text-base mt-1 truncate ${ex.done ? 'line-through opacity-55' : ''}">${this.escapeHtml(ex.title)}</h5>
+                  <p class="text-xs opacity-70 mt-0.5">${new Date(ex.datetime).toLocaleString()}</p>
+                  <p class="text-sm font-bold mt-2 tabular-nums" style="color: var(--accent);">
+                    ${ex.done ? 'Completed' : isPast ? 'Time Reached' : `${days}d : ${hrs}h : ${mins}m remaining`}
+                  </p>
+                </div>
+                <div class="flex flex-col gap-1.5 shrink-0">
+                  <button onclick="App.toggleExam('${ex.id}')" class="liquid-pill px-3 py-1.5 text-xs font-bold">${ex.done ? 'Reopen' : 'Done'}</button>
+                  <button onclick="App.deleteExam('${ex.id}')" class="px-3 py-1 text-xs text-rose-300">Delete</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  },
+
+  openAddExamModal() {
+    this.openModal('New Exam or Assignment', `
+      <form onsubmit="App.submitExam(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Title</label>
+          <input name="title" required placeholder="e.g., Midterm Examination" class="glass-input" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Subject</label>
+          <input name="subject" placeholder="e.g., Chemistry" class="glass-input" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Date & Time</label>
+          <input type="datetime-local" name="datetime" required class="glass-input" />
+        </div>
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Save Countdown</button>
+      </form>
+    `);
+  },
+
+  submitExam(e) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    this.state.study.exams.push({
+      id: 'exm_' + Date.now(),
+      title: String(fd.get('title') || '').trim(),
+      subject: String(fd.get('subject') || 'General').trim(),
+      datetime: String(fd.get('datetime')),
+      done: false
+    });
+    this.save();
+    this.closeModal();
+    this.render();
+  },
+
+  toggleExam(id) {
+    const ex = this.state.study.exams.find((x) => x.id === id);
+    if (ex) { ex.done = !ex.done; this.save(); this.render(); }
+  },
+
+  deleteExam(id) {
+    this.state.study.exams = this.state.study.exams.filter((x) => x.id !== id);
+    this.save();
+    this.render();
+  },
+
+  renderFlashcardsSection() {
+    const decks = this.state.study.decks;
+    const quiz = this.flashcardQuiz;
+    const activeDeck = decks.find((d) => d.id === quiz.deckId);
+
+    if (activeDeck && activeDeck.cards.length > 0) {
+      const card = activeDeck.cards[quiz.index % activeDeck.cards.length];
+      const knownCount = activeDeck.cards.filter((c) => c.status === 'known').length;
+      return `
+        <div class="liquid-glass p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-lg font-bold">${this.escapeHtml(activeDeck.title)} — Active Recall</h4>
+              <p class="text-xs opacity-75">Card ${(quiz.index % activeDeck.cards.length) + 1} of ${activeDeck.cards.length} • Mastered: ${knownCount}/${activeDeck.cards.length}</p>
+            </div>
+            <button onclick="App.exitFlashcardQuiz()" class="liquid-pill px-3.5 py-1.5 text-xs font-bold">Back to Decks</button>
+          </div>
+
+          <div class="perspective-1000 max-w-xl mx-auto cursor-pointer" onclick="App.flipFlashcard()">
+            <div class="flip-card-inner ${quiz.flipped ? 'is-flipped' : ''}">
+              <div class="flip-card-face liquid-pill border-2 border-white/25 text-center">
+                <span class="text-[11px] uppercase tracking-widest opacity-65 mb-2">Question / Prompt (Tap to Flip)</span>
+                <p class="text-xl sm:text-2xl font-bold">${this.escapeHtml(card.front)}</p>
+              </div>
+              <div class="flip-card-face flip-card-back liquid-glass-strong border-2 border-emerald-300/40 text-center">
+                <span class="text-[11px] uppercase tracking-widest mb-2" style="color: var(--accent);">Answer / Concept</span>
+                <p class="text-lg sm:text-xl font-semibold">${this.escapeHtml(card.back)}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="App.markFlashcard('${activeDeck.id}', '${card.id}', 'review')" class="liquid-pill px-4 py-2 text-xs font-bold text-amber-300">Needs Review</button>
+            <button onclick="App.flipFlashcard()" class="liquid-pill px-4 py-2 text-xs font-bold">Flip Card</button>
+            <button onclick="App.markFlashcard('${activeDeck.id}', '${card.id}', 'known')" class="btn-accent px-4 py-2 text-xs">Mark Known</button>
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="liquid-glass p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="text-lg font-bold">3D Active Recall Flashcard Decks</h4>
+          <button onclick="App.openAddDeckModal()" class="btn-accent px-4 py-2 text-xs">+ New Deck</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${decks.length === 0 ? `
+            <div class="md:col-span-2 liquid-pill p-6 text-center text-sm opacity-75">
+              Create a flashcard deck to practice 3D active recall offline.
+            </div>
+          ` : decks.map((dk) => {
+            const known = dk.cards.filter((c) => c.status === 'known').length;
+            return `
+              <div class="liquid-pill p-4 space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h5 class="font-bold text-base">${this.escapeHtml(dk.title)}</h5>
+                    <p class="text-xs opacity-75">${dk.cards.length} cards • ${known} mastered</p>
+                  </div>
+                  <button onclick="App.deleteDeck('${dk.id}')" class="text-rose-300 text-xs">Delete</button>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="App.openAddCardModal('${dk.id}')" class="liquid-pill px-3 py-1.5 text-xs font-bold">+ Add Card</button>
+                  ${dk.cards.length > 0 ? `<button onclick="App.startFlashcardQuiz('${dk.id}')" class="btn-accent px-3.5 py-1.5 text-xs">Start 3D Quiz</button>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  },
+
+  openAddDeckModal() {
+    this.openModal('Create Flashcard Deck', `
+      <form onsubmit="App.submitDeck(event)" class="space-y-3">
+        <input name="title" required placeholder="e.g., Organic Chemistry Reactions" class="glass-input" />
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Create Deck</button>
+      </form>
+    `);
+  },
+
+  submitDeck(e) {
+    e.preventDefault();
+    const title = String(new FormData(e.target).get('title') || '').trim();
+    if (!title) return;
+    this.state.study.decks.push({ id: 'dk_' + Date.now(), title, cards: [] });
+    this.save();
+    this.closeModal();
+    this.render();
+  },
+
+  deleteDeck(id) {
+    this.state.study.decks = this.state.study.decks.filter((d) => d.id !== id);
+    this.save();
+    this.render();
+  },
+
+  openAddCardModal(deckId) {
+    this.openModal('Add Flashcard', `
+      <form onsubmit="App.submitFlashcard(event, '${deckId}')" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Front (Question / Term)</label>
+          <textarea name="front" required rows="2" class="glass-input"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Back (Answer / Definition)</label>
+          <textarea name="back" required rows="3" class="glass-input"></textarea>
+        </div>
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Save Card</button>
+      </form>
+    `);
+  },
+
+  submitFlashcard(e, deckId) {
+    e.preventDefault();
+    const dk = this.state.study.decks.find((d) => d.id === deckId);
+    if (!dk) return;
+    const fd = new FormData(e.target);
+    dk.cards.push({
+      id: 'fc_' + Date.now(),
+      front: String(fd.get('front') || '').trim(),
+      back: String(fd.get('back') || '').trim(),
+      status: 'new'
+    });
+    this.save();
+    this.closeModal();
+    this.render();
+    this.toast('Flashcard added');
+  },
+
+  startFlashcardQuiz(deckId) {
+    this.flashcardQuiz = { deckId, index: 0, flipped: false };
+    this.render();
+  },
+
+  exitFlashcardQuiz() {
+    this.flashcardQuiz = { deckId: null, index: 0, flipped: false };
+    this.render();
+  },
+
+  flipFlashcard() {
+    this.flashcardQuiz.flipped = !this.flashcardQuiz.flipped;
+    SoundEngine.playClick();
+    this.render();
+  },
+
+  markFlashcard(deckId, cardId, status) {
+    const dk = this.state.study.decks.find((d) => d.id === deckId);
+    const card = dk?.cards.find((c) => c.id === cardId);
+    if (card) card.status = status;
+    this.flashcardQuiz.index += 1;
+    this.flashcardQuiz.flipped = false;
+    SoundEngine.playClick();
+    this.save();
+    this.render();
+  },
+
+  renderTimetableGpaSection() {
+    const days = Object.keys(this.state.study.timetable);
+    const gpaRows = this.state.study.gpaRows;
+    let totalCredits = 0;
+    let weightedPoints = 0;
+    gpaRows.forEach((r) => {
+      const cr = Number(r.credit) || 0;
+      const gp = Number(r.gradePoint) || 0;
+      totalCredits += cr;
+      weightedPoints += cr * gp;
+    });
+    const calculatedGpa = totalCredits > 0 ? (weightedPoints / totalCredits).toFixed(2) : '0.00';
+
+    return `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Weekly Timetable (7 cols) -->
+        <div class="lg:col-span-7 liquid-glass p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-lg font-bold">Weekly Study Timetable</h4>
+            <button onclick="App.openAddSlotModal()" class="btn-accent px-3 py-1.5 text-xs">+ Add Slot</button>
+          </div>
+          <div class="space-y-2.5 max-h-[420px] overflow-y-auto">
+            ${days.map((day) => {
+              const slots = this.state.study.timetable[day] || [];
+              return `
+                <div class="liquid-pill p-3">
+                  <p class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--accent);">${day}</p>
+                  ${slots.length === 0 ? `<p class="text-xs opacity-55">No sessions scheduled</p>` : `
+                    <div class="flex flex-wrap gap-1.5">
+                      ${slots.map((sl, idx) => `
+                        <span class="px-2.5 py-1 rounded-lg bg-white/10 text-xs flex items-center gap-2">
+                          <span><strong>${this.escapeHtml(sl.time)}</strong> ${this.escapeHtml(sl.subject)}</span>
+                          <button onclick="App.deleteTimetableSlot('${day}', ${idx})" class="text-rose-300">x</button>
+                        </span>
+                      `).join('')}
+                    </div>
+                  `}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- GPA / CGPA Calculator (5 cols) -->
+        <div class="lg:col-span-5 liquid-glass p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-lg font-bold">GPA / CGPA Calculator</h4>
+            <select onchange="App.state.study.gpaScale=Number(this.value); App.save(); App.render();" class="glass-input w-auto text-xs">
+              <option value="5.0" ${this.state.study.gpaScale === 5.0 ? 'selected' : ''}>Scale 5.00 (SSC/HSC)</option>
+              <option value="4.0" ${this.state.study.gpaScale === 4.0 ? 'selected' : ''}>Scale 4.00 (University)</option>
+            </select>
+          </div>
+
+          <div class="liquid-pill p-4 text-center">
+            <p class="text-xs uppercase tracking-widest opacity-75">Calculated GPA / CGPA</p>
+            <p class="text-4xl font-bold mt-1" style="color: var(--accent);">${calculatedGpa} <span class="text-base opacity-70">/ ${this.state.study.gpaScale.toFixed(2)}</span></p>
+          </div>
+
+          <div class="space-y-2 max-h-60 overflow-y-auto">
+            ${gpaRows.map((row, i) => `
+              <div class="grid grid-cols-12 gap-1.5 items-center">
+                <input value="${this.escapeHtml(row.subject)}" oninput="App.updateGpaRow(${i}, 'subject', this.value)" placeholder="Subject" class="col-span-5 glass-input text-xs py-1.5" />
+                <input type="number" step="0.5" min="0.5" value="${row.credit}" oninput="App.updateGpaRow(${i}, 'credit', this.value)" placeholder="Cr" class="col-span-3 glass-input text-xs py-1.5 text-center" />
+                <input type="number" step="0.01" min="0" max="${this.state.study.gpaScale}" value="${row.gradePoint}" oninput="App.updateGpaRow(${i}, 'gradePoint', this.value)" placeholder="GP" class="col-span-3 glass-input text-xs py-1.5 text-center" />
+                <button onclick="App.removeGpaRow(${i})" class="col-span-1 text-rose-300 text-xs font-bold">x</button>
+              </div>
+            `).join('')}
+          </div>
+          <button onclick="App.addGpaRow()" class="w-full liquid-pill py-2 text-xs font-bold">+ Add Course / Subject Row</button>
+        </div>
+      </div>
+    `;
+  },
+
+  openAddSlotModal() {
+    const days = Object.keys(this.state.study.timetable);
+    this.openModal('Add Timetable Slot', `
+      <form onsubmit="App.submitTimetableSlot(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Day</label>
+          <select name="day" class="glass-input">
+            ${days.map((d) => `<option value="${d}">${d}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Time Range</label>
+          <input name="time" required placeholder="e.g., 16:00 - 17:30" class="glass-input" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Subject</label>
+          <input name="subject" required placeholder="e.g., Physics Problem Solving" class="glass-input" />
+        </div>
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Add to Timetable</button>
+      </form>
+    `);
+  },
+
+  submitTimetableSlot(e) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const day = String(fd.get('day'));
+    this.state.study.timetable[day].push({
+      time: String(fd.get('time') || '').trim(),
+      subject: String(fd.get('subject') || '').trim()
+    });
+    this.save();
+    this.closeModal();
+    this.render();
+  },
+
+  deleteTimetableSlot(day, idx) {
+    this.state.study.timetable[day].splice(idx, 1);
+    this.save();
+    this.render();
+  },
+
+  addGpaRow() {
+    this.state.study.gpaRows.push({ id: 'g_' + Date.now(), subject: '', credit: 3, gradePoint: 4.0 });
+    this.save();
+    this.render();
+  },
+
+  updateGpaRow(idx, field, val) {
+    const row = this.state.study.gpaRows[idx];
+    if (!row) return;
+    row[field] = field === 'subject' ? val : Number(val);
+    this.save();
+    // Re-render only when numeric values change so typing in subject input stays smooth
+    if (field !== 'subject') this.render();
+  },
+
+  removeGpaRow(idx) {
+    this.state.study.gpaRows.splice(idx, 1);
+    this.save();
+    this.render();
+  },
+
+  /* ==========================================================================
+     MODULE 4: HEALTH & HOME FITNESS SECTION
+     ========================================================================== */
+  renderHealthView() {
+    const h = this.state.health;
+    const today = getTodayKey();
+    const waterMl = h.waterByDate[today] || 0;
+    const waterPct = Math.min(100, Math.round((waterMl / Math.max(1, h.waterGoalMl)) * 100));
+
+    // BMI & TDEE Calculation
+    const { heightCm, weightKg, age, gender, activity } = h.bmi;
+    const hm = (Number(heightCm) || 170) / 100;
+    const w = Number(weightKg) || 65;
+    const bmiVal = w / (hm * hm);
+    const bmiCat = bmiVal < 18.5 ? 'Underweight' : bmiVal < 25 ? 'Healthy Normal' : bmiVal < 30 ? 'Overweight' : 'Obese';
+    const bmr = gender === 'female'
+      ? 10 * w + 6.25 * (Number(heightCm) || 170) - 5 * (Number(age) || 22) - 161
+      : 10 * w + 6.25 * (Number(heightCm) || 170) - 5 * (Number(age) || 22) + 5;
+    const tdee = Math.round(bmr * (Number(activity) || 1.55));
+
+    const wp = this.workoutPlayer;
+    const activeRoutine = h.routines.find((r) => r.id === wp.routineId);
+
+    return `
+      <!-- Interactive Workout Player Banner if Active -->
+      ${wp.active && activeRoutine ? (() => {
+        const ex = activeRoutine.exercises[wp.exIndex];
+        return `
+          <div class="liquid-glass-strong p-6 border-2 border-emerald-300/50 text-center space-y-3">
+            <p class="text-xs uppercase tracking-widest" style="color: var(--accent);">${this.escapeHtml(activeRoutine.name)} • Exercise ${wp.exIndex + 1}/${activeRoutine.exercises.length}</p>
+            <h3 class="text-2xl sm:text-3xl font-bold">${wp.isRest ? 'Rest & Breathe' : this.escapeHtml(ex.name)}</h3>
+            <p class="text-sm opacity-80">${wp.isRest ? 'Prepare for next movement' : `Target: ${this.escapeHtml(ex.reps)}`}</p>
+            <div id="workout-countdown" class="text-5xl font-bold tabular-nums py-2" style="color: var(--accent);">${wp.secondsLeft}s</div>
+            <div class="flex justify-center gap-3">
+              <button onclick="App.togglePauseWorkout()" class="btn-accent px-5 py-2 text-xs">${wp.paused ? 'Resume' : 'Pause'}</button>
+              <button onclick="App.skipWorkoutStep()" class="liquid-pill px-4 py-2 text-xs font-bold">Next Step</button>
+              <button onclick="App.stopWorkout()" class="liquid-pill px-4 py-2 text-xs font-bold text-rose-300">End Workout</button>
+            </div>
+          </div>
+        `;
+      })() : ''}
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Guided Exercise Routines (7 cols) -->
+        <div class="lg:col-span-7 liquid-glass p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-lg font-bold">Guided Daily Exercise Routines</h4>
+            <button onclick="App.openAddRoutineModal()" class="btn-accent px-3.5 py-1.5 text-xs">+ Custom Routine</button>
+          </div>
+
+          <div class="space-y-3">
+            ${h.routines.map((rt) => `
+              <div class="liquid-pill p-4 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h5 class="font-bold text-base">${this.escapeHtml(rt.name)}</h5>
+                    <p class="text-xs opacity-70">${rt.exercises.length} exercises</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="App.openAddExerciseModal('${rt.id}')" class="liquid-pill px-2.5 py-1.5 text-xs font-bold">+ Exercise</button>
+                    ${rt.exercises.length > 0 ? `<button onclick="App.startWorkout('${rt.id}')" class="btn-accent px-3.5 py-1.5 text-xs">Start Workout</button>` : ''}
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
+                  ${rt.exercises.map((ex) => `
+                    <div class="px-2.5 py-1.5 rounded-lg bg-white/10 text-xs flex items-center justify-between">
+                      <span class="truncate font-medium">${this.escapeHtml(ex.name)}</span>
+                      <span class="opacity-70 shrink-0 ml-2">${ex.durationSec}s • ${this.escapeHtml(ex.reps)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Hydration & Sleep Tracker (5 cols) -->
+        <div class="lg:col-span-5 space-y-4">
+          <!-- Water Intake -->
+          <div class="liquid-glass p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-lg font-bold">Water Intake Tracker</h4>
+              <span class="text-xs font-bold" style="color: var(--accent);">${waterPct}%</span>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <p class="text-2xl font-bold">${waterMl} <span class="text-sm font-normal opacity-75">/ ${h.waterGoalMl} ml</span></p>
+              <button onclick="App.editWaterGoal()" class="text-xs underline opacity-75">Edit Goal</button>
+            </div>
+            <div class="w-full h-3 rounded-full bg-white/15 overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300" style="width: ${waterPct}%; background: var(--accent);"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <button onclick="App.addWater(250)" class="btn-accent py-2 text-xs">+250 ml</button>
+              <button onclick="App.addWater(500)" class="btn-accent py-2 text-xs">+500 ml</button>
+              <button onclick="App.addWater(-250)" class="liquid-pill py-2 text-xs font-bold">-250 ml</button>
+            </div>
+          </div>
+
+          <!-- Sleep Logger -->
+          <div class="liquid-glass p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-lg font-bold">Sleep Logger</h4>
+              <button onclick="App.openLogSleepModal()" class="btn-accent px-3 py-1.5 text-xs">+ Log Sleep</button>
+            </div>
+            <div class="space-y-2 max-h-44 overflow-y-auto">
+              ${h.sleepLogs.length === 0 ? `<p class="text-xs opacity-70">No sleep entries recorded yet.</p>` : h.sleepLogs.slice(0, 6).map((sl) => `
+                <div class="liquid-pill p-2.5 flex items-center justify-between text-xs">
+                  <div>
+                    <span class="font-bold">${sl.hours} hrs</span> • <span class="opacity-80">${this.escapeHtml(sl.quality)}</span>
+                    <p class="text-[11px] opacity-60">${sl.date}</p>
+                  </div>
+                  <button onclick="App.deleteSleepLog('${sl.id}')" class="text-rose-300">x</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BMI & Daily Calorie Calculator -->
+      <div class="liquid-glass p-5 space-y-4">
+        <h4 class="text-lg font-bold">BMI & Daily Calorie (BMR / TDEE) Calculator</h4>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div>
+            <label class="block text-xs opacity-75 mb-1">Height (cm)</label>
+            <input type="number" value="${heightCm}" oninput="App.updateBmi('heightCm', this.value)" class="glass-input text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs opacity-75 mb-1">Weight (kg)</label>
+            <input type="number" value="${weightKg}" oninput="App.updateBmi('weightKg', this.value)" class="glass-input text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs opacity-75 mb-1">Age</label>
+            <input type="number" value="${age}" oninput="App.updateBmi('age', this.value)" class="glass-input text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs opacity-75 mb-1">Gender</label>
+            <select onchange="App.updateBmi('gender', this.value)" class="glass-input text-sm">
+              <option value="male" ${gender === 'male' ? 'selected' : ''}>Male</option>
+              <option value="female" ${gender === 'female' ? 'selected' : ''}>Female</option>
+            </select>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <label class="block text-xs opacity-75 mb-1">Activity Level</label>
+            <select onchange="App.updateBmi('activity', this.value)" class="glass-input text-sm">
+              <option value="1.2" ${Number(activity) === 1.2 ? 'selected' : ''}>Sedentary</option>
+              <option value="1.375" ${Number(activity) === 1.375 ? 'selected' : ''}>Light Exercise</option>
+              <option value="1.55" ${Number(activity) === 1.55 ? 'selected' : ''}>Moderate (3-5d)</option>
+              <option value="1.725" ${Number(activity) === 1.725 ? 'selected' : ''}>Active (6-7d)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="liquid-pill p-3.5">
+            <p class="text-xs opacity-70">Body Mass Index (BMI)</p>
+            <p class="text-2xl font-bold mt-0.5">${bmiVal.toFixed(1)} <span class="text-xs font-semibold" style="color: var(--accent);">(${bmiCat})</span></p>
+          </div>
+          <div class="liquid-pill p-3.5">
+            <p class="text-xs opacity-70">Basal Metabolic Rate (BMR)</p>
+            <p class="text-2xl font-bold mt-0.5">${Math.round(bmr)} <span class="text-xs opacity-75">kcal/day</span></p>
+          </div>
+          <div class="liquid-pill p-3.5">
+            <p class="text-xs opacity-70">Maintenance Calories (TDEE)</p>
+            <p class="text-2xl font-bold mt-0.5" style="color: var(--accent);">${tdee} <span class="text-xs opacity-75">kcal/day</span></p>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  addWater(delta) {
+    const today = getTodayKey();
+    const curr = this.state.health.waterByDate[today] || 0;
+    this.state.health.waterByDate[today] = Math.max(0, curr + delta);
+    SoundEngine.playClick();
+    this.save();
+    this.render();
+  },
+
+  editWaterGoal() {
+    this.openModal('Daily Hydration Goal (ml)', `
+      <form onsubmit="App.submitWaterGoal(event)" class="space-y-3">
+        <input type="number" name="goal" min="500" max="8000" step="100" value="${this.state.health.waterGoalMl}" required class="glass-input" />
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Save Goal</button>
+      </form>
+    `);
+  },
+
+  submitWaterGoal(e) {
+    e.preventDefault();
+    this.state.health.waterGoalMl = Number(new FormData(e.target).get('goal')) || 2500;
+    this.save();
+    this.closeModal();
+    this.render();
+  },
+
+  openLogSleepModal() {
+    this.openModal('Log Sleep', `
+      <form onsubmit="App.submitSleepLog(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Hours Slept</label>
+          <input type="number" step="0.5" min="0.5" max="24" name="hours" value="7.5" required class="glass-input" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Sleep Quality</label>
+          <select name="quality" class="glass-input">
+            <option value="Restorative">Restorative</option>
+            <option value="Good" selected>Good</option>
+            <option value="Light / Interrupted">Light / Interrupted</option>
+            <option value="Poor">Poor</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Save Sleep Entry</button>
+      </form>
+    `);
+  },
+
+  submitSleepLog(e) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    this.state.health.sleepLogs.unshift({
+      id: 'slp_' + Date.now(),
+      date: getTodayKey(),
+      hours: Number(fd.get('hours')) || 7,
+      quality: String(fd.get('quality') || 'Good')
+    });
+    this.save();
+    this.closeModal();
+    this.render();
+  },
+
+  deleteSleepLog(id) {
+    this.state.health.sleepLogs = this.state.health.sleepLogs.filter((s) => s.id !== id);
+    this.save();
+    this.render();
+  },
+
+  updateBmi(key, val) {
+    this.state.health.bmi[key] = key === 'gender' ? val : Number(val);
+    this.save();
+    this.render();
+  },
+
+  openAddRoutineModal() {
+    this.openModal('Create Custom Workout Routine', `
+      <form onsubmit="App.submitRoutine(event)" class="space-y-3">
+        <input name="name" required placeholder="e.g., Core & Cardio Burn" class="glass-input" />
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Create Routine</button>
+      </form>
+    `);
+  },
+
+  submitRoutine(e) {
+    e.preventDefault();
+    const name = String(new FormData(e.target).get('name') || '').trim();
+    if (!name) return;
+    this.state.health.routines.push({ id: 'rt_' + Date.now(), name, exercises: [] });
+    this.save();
+    this.closeModal();
+    this.render();
+  },
+
+  openAddExerciseModal(routineId) {
+    this.openModal('Add Exercise to Routine', `
+      <form onsubmit="App.submitExercise(event, '${routineId}')" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Exercise Name</label>
+          <input name="name" required placeholder="e.g., Lunges" class="glass-input" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Work (sec)</label>
+            <input type="number" name="durationSec" value="40" min="5" max="300" class="glass-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Rest (sec)</label>
+            <input type="number" name="restSec" value="15" min="0" max="180" class="glass-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Target Reps</label>
+            <input name="reps" value="15 reps" class="glass-input" />
+          </div>
+        </div>
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Add Exercise</button>
+      </form>
+    `);
+  },
+
+  submitExercise(e, routineId) {
+    e.preventDefault();
+    const rt = this.state.health.routines.find((r) => r.id === routineId);
+    if (!rt) return;
+    const fd = new FormData(e.target);
+    rt.exercises.push({
+      id: 'ex_' + Date.now(),
+      name: String(fd.get('name') || '').trim(),
+      durationSec: Number(fd.get('durationSec')) || 40,
+      restSec: Number(fd.get('restSec')) || 15,
+      reps: String(fd.get('reps') || '12 reps')
+    });
+    this.save();
+    this.closeModal();
+    this.render();
+  },
+
+  startWorkout(routineId) {
+    const rt = this.state.health.routines.find((r) => r.id === routineId);
+    if (!rt || rt.exercises.length === 0) return;
+    clearInterval(this.workoutPlayer.timerId);
+    this.workoutPlayer = {
+      active: true,
+      routineId,
+      exIndex: 0,
+      isRest: false,
+      secondsLeft: rt.exercises[0].durationSec,
+      paused: false,
+      timerId: null
+    };
+    SoundEngine.playChime();
+    this.render();
+    this.runWorkoutInterval();
+  },
+
+  runWorkoutInterval() {
+    clearInterval(this.workoutPlayer.timerId);
+    this.workoutPlayer.timerId = setInterval(() => {
+      const wp = this.workoutPlayer;
+      if (!wp.active || wp.paused) return;
+      if (wp.secondsLeft > 1) {
+        wp.secondsLeft -= 1;
+        const el = document.getElementById('workout-countdown');
+        if (el) el.textContent = `${wp.secondsLeft}s`;
+      } else {
+        this.skipWorkoutStep();
+      }
+    }, 1000);
+  },
+
+  togglePauseWorkout() {
+    this.workoutPlayer.paused = !this.workoutPlayer.paused;
+    this.render();
+  },
+
+  skipWorkoutStep() {
+    const wp = this.workoutPlayer;
+    const rt = this.state.health.routines.find((r) => r.id === wp.routineId);
+    if (!rt) return;
+    const currentEx = rt.exercises[wp.exIndex];
+
+    if (!wp.isRest && currentEx.restSec > 0 && wp.exIndex < rt.exercises.length - 1) {
+      wp.isRest = true;
+      wp.secondsLeft = currentEx.restSec;
+      SoundEngine.playTone(440, 0.3, 'sine', 0.15);
+    } else if (wp.exIndex + 1 < rt.exercises.length) {
+      wp.exIndex += 1;
+      wp.isRest = false;
+      wp.secondsLeft = rt.exercises[wp.exIndex].durationSec;
+      SoundEngine.playChime();
+    } else {
+      this.state.health.workoutLogs.unshift({ date: getTodayKey(), routine: rt.name });
+      this.save();
+      SoundEngine.playChime();
+      this.toast(`Workout complete: ${rt.name}!`);
+      this.stopWorkout();
+      return;
+    }
+    this.render();
+  },
+
+  stopWorkout() {
+    clearInterval(this.workoutPlayer.timerId);
+    this.workoutPlayer = { active: false, routineId: null, exIndex: 0, isRest: false, secondsLeft: 0, paused: false, timerId: null };
+    this.render();
+  },
+
+  /* ==========================================================================
+     MODULE 5: PRAYER & SPIRITUAL SYSTEM (RELIGION-BASED + DIGITAL TASBIH)
+     ========================================================================== */
+  renderPrayerView() {
+    const sp = this.state.spiritual;
+    const religions = [
+      { id: 'islam', label: 'Islam' },
+      { id: 'christianity', label: 'Christianity' },
+      { id: 'hinduism', label: 'Hinduism' },
+      { id: 'buddhism', label: 'Buddhism' },
+      { id: 'mindfulness', label: 'Universal Mindfulness' }
+    ];
+
+    let traditionBody = '';
+    if (sp.religion === 'unselected') {
+      traditionBody = `
+        <div class="liquid-glass p-6 text-center space-y-3">
+          <h4 class="text-lg font-bold">Choose Your Spiritual or Mindfulness Tradition</h4>
+          <p class="text-xs opacity-75 max-w-md mx-auto">Select an option above to unlock tailored prayer schedules, digital Tasbih / mantra counters, or daily reflection logs stored 100% locally on your device.</p>
+        </div>
+      `;
+    } else if (sp.religion === 'islam') {
+      const islam = sp.islam;
+      const tasbih = islam.tasbih;
+      const pct = Math.min(100, Math.round((tasbih.count / Math.max(1, tasbih.target)) * 100));
+
+      traditionBody = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- 5 Waqt Namaz Tracker (7 cols) -->
+          <div class="lg:col-span-7 liquid-glass p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="text-lg font-bold">5 Waqt Namaz Schedule</h4>
+                <p class="text-xs opacity-75">Tap time to customize • Toggle status & Waqt alarm</p>
+              </div>
+              <span class="text-xs px-2.5 py-1 rounded-full font-bold" style="background: var(--accent-soft); color: var(--accent);">${islam.date}</span>
+            </div>
+
+            <div class="space-y-2.5">
+              ${islam.prayers.map((pr, idx) => `
+                <div class="liquid-pill p-3.5 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-3">
+                    <span class="font-bold text-base w-20">${pr.name}</span>
+                    <input type="time" value="${pr.time}" onchange="App.updatePrayerTime(${idx}, this.value)" class="glass-input w-auto text-xs py-1 px-2 font-bold" />
+                  </div>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    ${['Pending', 'On-Time', 'Jamaat', 'Qaza'].map((st) => `
+                      <button onclick="App.setPrayerStatus(${idx}, '${st}')"
+                        class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${pr.status === st ? 'btn-accent' : 'bg-white/10 opacity-75'}">
+                        ${st}
+                      </button>
+                    `).join('')}
+                    <button onclick="App.togglePrayerAlarm(${idx})" title="Toggle Waqt Alarm"
+                      class="p-1.5 rounded-lg border ${pr.alarm ? 'btn-accent' : 'border-white/20 opacity-60'}">
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Tactile Digital Tasbih / Tajbi Counter (5 cols) -->
+          <div class="lg:col-span-5 liquid-glass p-5 flex flex-col items-center text-center space-y-4">
+            <div class="w-full flex items-center justify-between">
+              <h4 class="text-lg font-bold">Digital Tasbih (Tajbi)</h4>
+              <span class="text-xs opacity-75">Lifetime: <strong>${tasbih.lifetime}</strong></span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 w-full">
+              <select onchange="App.setTasbihPhrase(this.value)" class="glass-input text-xs">
+                ${tasbih.customPhrases.map((ph) => `<option value="${this.escapeHtml(ph)}" ${tasbih.phrase === ph ? 'selected' : ''}>${this.escapeHtml(ph)}</option>`).join('')}
+              </select>
+              <select onchange="App.setTasbihTarget(this.value)" class="glass-input text-xs">
+                <option value="33" ${tasbih.target === 33 ? 'selected' : ''}>Goal: 33</option>
+                <option value="99" ${tasbih.target === 99 ? 'selected' : ''}>Goal: 99</option>
+                <option value="100" ${tasbih.target === 100 ? 'selected' : ''}>Goal: 100</option>
+                <option value="500" ${tasbih.target === 500 ? 'selected' : ''}>Goal: 500</option>
+              </select>
+            </div>
+
+            <!-- Tactile Circular Counter Button -->
+            <button onclick="App.incrementTasbih()" class="relative w-48 h-48 rounded-full flex flex-col items-center justify-center liquid-pill active:scale-95 transition-transform select-none cursor-pointer">
+              <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="54" stroke="rgba(255,255,255,0.15)" stroke-width="6" fill="none" />
+                <circle cx="60" cy="60" r="54" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" fill="none"
+                  stroke-dasharray="339.29" stroke-dashoffset="${339.29 - (339.29 * pct) / 100}" />
+              </svg>
+              <span class="text-xs font-semibold opacity-80 px-4 truncate max-w-full">${this.escapeHtml(tasbih.phrase)}</span>
+              <span class="text-5xl font-bold tabular-nums my-1">${tasbih.count}</span>
+              <span class="text-[11px] uppercase tracking-widest opacity-65">Tap to Count / ${tasbih.target}</span>
+            </button>
+
+            <div class="flex items-center gap-2 w-full">
+              <button onclick="App.resetTasbih()" class="flex-1 liquid-pill py-2 text-xs font-bold">Reset Cycle</button>
+              <button onclick="App.openCustomDhikrModal()" class="flex-1 liquid-pill py-2 text-xs font-bold">+ Custom Dhikr</button>
+            </div>
+          </div>
+        </div>
+      `;
+    } else {
+      const titles = {
+        christianity: 'Daily Prayer, Scripture & Gratitude Log',
+        hinduism: 'Daily Puja, Japa Mantra & Reflection Log',
+        buddhism: 'Mindful Meditation, Metta & Dharma Log',
+        mindfulness: 'Daily Stillness, Gratitude & Intention Log'
+      };
+      traditionBody = `
+        <div class="liquid-glass p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-lg font-bold">${titles[sp.religion] || 'Spiritual Practice'}</h4>
+            <button onclick="App.openAddSpiritualLogModal()" class="btn-accent px-4 py-2 text-xs">+ Log Session</button>
+          </div>
+          <div class="space-y-2.5">
+            ${sp.generalLogs.length === 0 ? `
+              <div class="liquid-pill p-6 text-center text-sm opacity-75">No reflection or prayer sessions logged yet.</div>
+            ` : sp.generalLogs.map((lg) => `
+              <div class="liquid-pill p-3.5 flex items-start justify-between gap-3">
+                <div>
+                  <p class="font-bold text-sm">${this.escapeHtml(lg.title)} <span class="text-xs font-normal opacity-70">(${lg.minutes} mins • ${lg.date})</span></p>
+                  <p class="text-xs opacity-85 mt-1">${this.escapeHtml(lg.notes)}</p>
+                </div>
+                <button onclick="App.deleteSpiritualLog('${lg.id}')" class="text-rose-300 text-xs">x</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="liquid-glass p-4 space-y-3">
+        <p class="text-xs uppercase tracking-widest opacity-75">Spiritual & Faith Tradition</p>
+        <div class="flex flex-wrap gap-2">
+          ${religions.map((r) => `
+            <button onclick="App.selectReligion('${r.id}')"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${sp.religion === r.id ? 'btn-accent' : 'liquid-pill'}">
+              ${r.label}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+      ${traditionBody}
+    `;
+  },
+
+  selectReligion(rel) {
+    this.state.spiritual.religion = rel;
+    this.save();
+    this.render();
+  },
+
+  updatePrayerTime(idx, val) {
+    this.state.spiritual.islam.prayers[idx].time = val;
+    this.save();
+  },
+
+  setPrayerStatus(idx, status) {
+    this.state.spiritual.islam.prayers[idx].status = status;
+    SoundEngine.playClick();
+    this.save();
+    this.render();
+  },
+
+  togglePrayerAlarm(idx) {
+    const p = this.state.spiritual.islam.prayers[idx];
+    p.alarm = !p.alarm;
+    this.save();
+    this.render();
+    this.toast(`${p.name} alarm ${p.alarm ? 'enabled' : 'disabled'}`);
+  },
+
+  incrementTasbih() {
+    const tb = this.state.spiritual.islam.tasbih;
+    tb.count += 1;
+    tb.lifetime += 1;
+    SoundEngine.playClick();
+    if (navigator.vibrate) {
+      try { navigator.vibrate(tb.count === tb.target ? [80, 40, 80] : 25); } catch {}
+    }
+    if (tb.count === tb.target) {
+      SoundEngine.playChime();
+      this.toast(`Target of ${tb.target} reached!`);
+    }
+    this.save();
+    this.render();
+  },
+
+  resetTasbih() {
+    this.state.spiritual.islam.tasbih.count = 0;
+    this.save();
+    this.render();
+  },
+
+  setTasbihPhrase(ph) {
+    this.state.spiritual.islam.tasbih.phrase = ph;
+    this.save();
+    this.render();
+  },
+
+  setTasbihTarget(val) {
+    this.state.spiritual.islam.tasbih.target = Number(val) || 33;
+    this.save();
+    this.render();
+  },
+
+  openCustomDhikrModal() {
+    this.openModal('Add Custom Dhikr Phrase', `
+      <form onsubmit="App.submitCustomDhikr(event)" class="space-y-3">
+        <input name="phrase" required placeholder="e.g., SubhanAllahi wa bihamdihi" class="glass-input" />
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Add Phrase</button>
+      </form>
+    `);
+  },
+
+  submitCustomDhikr(e) {
+    e.preventDefault();
+    const ph = String(new FormData(e.target).get('phrase') || '').trim();
+    if (!ph) return;
+    const tb = this.state.spiritual.islam.tasbih;
+    if (!tb.customPhrases.includes(ph)) tb.customPhrases.push(ph);
+    tb.phrase = ph;
+    this.save();
+    this.closeModal();
+    this.render();
+  },
+
+  openAddSpiritualLogModal() {
+    this.openModal('Log Spiritual / Mindfulness Session', `
+      <form onsubmit="App.submitSpiritualLog(event)" class="space-y-3">
+        <input name="title" required placeholder="Title (e.g., Morning Scripture & Prayer)" class="glass-input" />
+        <input type="number" name="minutes" value="15" min="1" max="300" required class="glass-input" />
+        <textarea name="notes" rows="3" placeholder="Reflection or prayer notes..." class="glass-input"></textarea>
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Save Log</button>
+      </form>
+    `);
+  },
+
+  submitSpiritualLog(e) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    this.state.spiritual.generalLogs.unshift({
+      id: 'sp_' + Date.now(),
+      date: getTodayKey(),
+      title: String(fd.get('title') || '').trim(),
+      minutes: Number(fd.get('minutes')) || 15,
+      notes: String(fd.get('notes') || '').trim()
+    });
+    this.save();
+    this.closeModal();
+    this.render();
+  },
+
+  deleteSpiritualLog(id) {
+    this.state.spiritual.generalLogs = this.state.spiritual.generalLogs.filter((x) => x.id !== id);
+    this.save();
+    this.render();
+  },
+
+  /* ==========================================================================
+     MODULE 6: MENTAL THERAPY & ADDICTION RECOVERY
+     ========================================================================== */
+  renderTherapyView() {
+    const th = this.state.therapy;
+    const subTabs = [
+      { id: 'recovery', label: 'Addiction-Free Counter' },
+      { id: 'breathing', label: 'Guided Breathing' },
+      { id: 'grounding', label: '5-4-3-2-1 Grounding' },
+      { id: 'journal', label: 'Mood & Trigger Journal' }
+    ];
+
+    let content = '';
+    if (th.subTab === 'recovery') {
+      const milestones = [
+        { label: '24h', hours: 24 },
+        { label: '3d', hours: 72 },
+        { label: '7d', hours: 168 },
+        { label: '14d', hours: 336 },
+        { label: '30d', hours: 720 },
+        { label: '90d', hours: 2160 },
+        { label: '1y', hours: 8760 }
+      ];
+
+      content = `
+        <div class="liquid-glass p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h4 class="text-lg font-bold">Addiction-Free Live Recovery Counters</h4>
+              <p class="text-xs opacity-75">Real-time second-by-second clean timers, milestone badges & savings</p>
+            </div>
+            <button onclick="App.openAddHabitModal()" class="btn-accent px-4 py-2 text-xs">+ Track Habit</button>
+          </div>
+
+          <div class="space-y-4">
+            ${th.habits.length === 0 ? `
+              <div class="liquid-pill p-6 text-center text-sm opacity-75">
+                Start tracking any habit you want to overcome. Your live clean timer and milestones are saved locally.
+              </div>
+            ` : th.habits.map((hb) => {
+              const elapsedMs = Math.max(0, Date.now() - hb.startTimestamp);
+              const elapsedHours = elapsedMs / 3600000;
+              const elapsedDays = elapsedMs / 86400000;
+              const moneySaved = (elapsedDays * (hb.dailyCost || 0)).toFixed(2);
+              const hoursSaved = (elapsedDays * ((hb.dailyMinutes || 0) / 60)).toFixed(1);
+
+              return `
+                <div class="liquid-pill p-4 space-y-3">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <h5 class="text-lg font-bold">${this.escapeHtml(hb.name)}</h5>
+                      <p data-habit-start="${hb.startTimestamp}" class="text-2xl sm:text-3xl font-bold tabular-nums mt-1" style="color: var(--accent);">
+                        ${this.formatDurationDetailed(elapsedMs)}
+                      </p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button onclick="App.openRelapseModal('${hb.id}')" class="liquid-pill px-3 py-1.5 text-xs font-bold text-amber-300">Log Reset</button>
+                      <button onclick="App.deleteHabit('${hb.id}')" class="text-rose-300 text-xs px-2">Delete</button>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+                    <div class="p-2.5 rounded-xl bg-white/10">
+                      <span class="opacity-70 block">Money Saved</span>
+                      <strong class="text-sm">${moneySaved}</strong>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-white/10">
+                      <span class="opacity-70 block">Life Reclaimed</span>
+                      <strong class="text-sm">${hoursSaved} hrs</strong>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-white/10 col-span-2 sm:col-span-1">
+                      <span class="opacity-70 block">Resets Logged</span>
+                      <strong class="text-sm">${(hb.relapses || []).length}</strong>
+                    </div>
+                  </div>
+
+                  <!-- Milestone Badges -->
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    ${milestones.map((m) => {
+                      const unlocked = elapsedHours >= m.hours;
+                      return `
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold flex items-center gap-1 ${unlocked ? 'btn-accent' : 'bg-white/10 opacity-45'}">
+                          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                          <span>${m.label}</span>
+                        </span>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    } else if (th.subTab === 'breathing') {
+      const bp = this.breathPlayer;
+      const scaleClass = bp.phase === 'Inhale' ? 'scale-125' : bp.phase === 'Hold' ? 'scale-125' : 'scale-90';
+      content = `
+        <div class="liquid-glass p-6 flex flex-col items-center text-center space-y-5">
+          <div class="flex items-center gap-2">
+            <button onclick="App.setBreathMode('4-7-8')" class="px-4 py-1.5 rounded-full text-xs font-bold ${bp.mode === '4-7-8' ? 'btn-accent' : 'liquid-pill'}">4-7-8 Relaxing Breath</button>
+            <button onclick="App.setBreathMode('box')" class="px-4 py-1.5 rounded-full text-xs font-bold ${bp.mode === 'box' ? 'btn-accent' : 'liquid-pill'}">4-4-4-4 Box Breathing</button>
+          </div>
+
+          <div class="relative w-60 h-60 flex items-center justify-center my-4">
+            <div class="w-44 h-44 rounded-full liquid-pill border-2 border-white/40 flex flex-col items-center justify-center breath-orb ${bp.running ? scaleClass : 'scale-100'}" style="background: var(--accent-soft);">
+              <span id="breath-phase-label" class="text-xl font-bold">${bp.phase}</span>
+              <span id="breath-sec-label" class="text-3xl font-bold tabular-nums mt-1">${bp.running ? bp.secondsLeft + 's' : ''}</span>
+            </div>
+          </div>
+
+          <button onclick="App.toggleBreathing()" class="btn-accent px-6 py-2.5 text-sm">
+            ${bp.running ? 'Stop Breathing Guide' : 'Begin Guided Breathing'}
+          </button>
+        </div>
+      `;
+    } else if (th.subTab === 'grounding') {
+      const g = th.grounding;
+      const sections = [
+        { key: 'see', title: '5 Things You Can See' },
+        { key: 'feel', title: '4 Things You Can Physically Feel' },
+        { key: 'hear', title: '3 Things You Can Hear' },
+        { key: 'smell', title: '2 Things You Can Smell' },
+        { key: 'taste', title: '1 Thing You Can Taste' }
+      ];
+      content = `
+        <div class="liquid-glass p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="text-lg font-bold">5-4-3-2-1 Sensory Grounding</h4>
+              <p class="text-xs opacity-75">Anchor your nervous system in the present moment.</p>
+            </div>
+            <button onclick="App.resetGrounding()" class="liquid-pill px-3 py-1.5 text-xs font-bold">Clear All</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${sections.map((sec) => `
+              <div class="liquid-pill p-4 space-y-2">
+                <h5 class="text-sm font-bold" style="color: var(--accent);">${sec.title}</h5>
+                ${g[sec.key].map((val, idx) => `
+                  <input value="${this.escapeHtml(val)}" oninput="App.updateGrounding('${sec.key}', ${idx}, this.value)"
+                    placeholder="Item ${idx + 1}..." class="glass-input text-xs py-1.5" />
+                `).join('')}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else {
+      content = `
+        <div class="liquid-glass p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-lg font-bold">Private Mood & Trigger Journal</h4>
+            <button onclick="App.openAddJournalModal()" class="btn-accent px-4 py-2 text-xs">+ New Entry</button>
+          </div>
+          <div class="space-y-2.5">
+            ${th.journal.length === 0 ? `
+              <div class="liquid-pill p-6 text-center text-sm opacity-75">Your private reflections stay 100% offline on this device.</div>
+            ` : th.journal.map((j) => `
+              <div class="liquid-pill p-4 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2 text-xs">
+                    <span class="px-2.5 py-0.5 rounded-full font-bold" style="background: var(--accent-soft); color: var(--accent);">${this.escapeHtml(j.mood)}</span>
+                    ${j.trigger ? `<span class="px-2 py-0.5 rounded-full bg-white/10">Trigger: ${this.escapeHtml(j.trigger)}</span>` : ''}
+                    <span class="opacity-65">${j.date}</span>
+                  </div>
+                  <button onclick="App.deleteJournal('${j.id}')" class="text-rose-300 text-xs">x</button>
+                </div>
+                <p class="text-sm opacity-90">${this.escapeHtml(j.entry)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="liquid-glass p-2 flex flex-wrap gap-1.5">
+        ${subTabs.map((t) => `
+          <button onclick="App.setTherapySubTab('${t.id}')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${th.subTab === t.id ? 'btn-accent' : 'hover:bg-white/10'}">
+            ${t.label}
+          </button>
+        `).join('')}
+      </div>
+      ${content}
+    `;
+  },
+
+  setTherapySubTab(id) {
+    this.state.therapy.subTab = id;
+    this.save();
+    this.render();
+  },
+
+  openAddHabitModal() {
+    this.openModal('Track Habit / Addiction Recovery', `
+      <form onsubmit="App.submitHabit(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Habit Name</label>
+          <input name="name" required placeholder="e.g., Smoking, Doomscrolling, Sugar" class="glass-input" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold mb-1">Daily Money Spent</label>
+            <input type="number" step="0.5" min="0" name="dailyCost" value="0" class="glass-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Daily Minutes Lost</label>
+            <input type="number" min="0" name="dailyMinutes" value="30" class="glass-input" />
+          </div>
+        </div>
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Start Clean Timer Now</button>
+      </form>
+    `);
+  },
+
+  submitHabit(e) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    this.state.therapy.habits.push({
+      id: 'hb_' + Date.now(),
+      name: String(fd.get('name') || '').trim(),
+      startTimestamp: Date.now(),
+      dailyCost: Number(fd.get('dailyCost')) || 0,
+      dailyMinutes: Number(fd.get('dailyMinutes')) || 0,
+      relapses: []
+    });
+    this.save();
+    this.closeModal();
+    this.render();
+  },
+
+  openRelapseModal(habitId) {
+    this.openModal('Compassionate Reset & Trigger Reflection', `
+      <form onsubmit="App.submitRelapse(event, '${habitId}')" class="space-y-3">
+        <p class="text-xs opacity-80">Every recovery journey has learning moments. Log what triggered this setback so you can recognize it next time, then restart your timer fresh.</p>
+        <input name="trigger" required placeholder="What triggered this? (e.g., Stress, Late night boredom)" class="glass-input" />
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Log Reflection & Restart Timer</button>
+      </form>
+    `);
+  },
+
+  submitRelapse(e, habitId) {
+    e.preventDefault();
+    const hb = this.state.therapy.habits.find((h) => h.id === habitId);
+    if (!hb) return;
+    hb.relapses = hb.relapses || [];
+    hb.relapses.push({
+      date: getTodayKey(),
+      trigger: String(new FormData(e.target).get('trigger') || '').trim()
+    });
+    hb.startTimestamp = Date.now();
+    this.save();
+    this.closeModal();
+    this.render();
+    this.toast('Timer restarted. Keep moving forward.');
+  },
+
+  deleteHabit(id) {
+    this.state.therapy.habits = this.state.therapy.habits.filter((h) => h.id !== id);
+    this.save();
+    this.render();
+  },
+
+  setBreathMode(mode) {
+    if (this.breathPlayer.running) this.toggleBreathing();
+    this.breathPlayer.mode = mode;
+    this.breathPlayer.phase = 'Ready';
+    this.render();
+  },
+
+  toggleBreathing() {
+    const bp = this.breathPlayer;
+    if (bp.running) {
+      clearInterval(bp.timerId);
+      bp.running = false;
+      bp.phase = 'Ready';
+      bp.secondsLeft = 0;
+      this.render();
+      return;
+    }
+
+    const pattern = bp.mode === '4-7-8'
+      ? [{ phase: 'Inhale', sec: 4 }, { phase: 'Hold', sec: 7 }, { phase: 'Exhale', sec: 8 }]
+      : [{ phase: 'Inhale', sec: 4 }, { phase: 'Hold', sec: 4 }, { phase: 'Exhale', sec: 4 }, { phase: 'Hold', sec: 4 }];
+
+    let stepIdx = 0;
+    bp.running = true;
+    bp.phase = pattern[0].phase;
+    bp.secondsLeft = pattern[0].sec;
+    SoundEngine.playBreathCue(bp.phase);
+    this.render();
+
+    bp.timerId = setInterval(() => {
+      if (!bp.running) return;
+      if (bp.secondsLeft > 1) {
+        bp.secondsLeft -= 1;
+        const secEl = document.getElementById('breath-sec-label');
+        if (secEl) secEl.textContent = `${bp.secondsLeft}s`;
+      } else {
+        stepIdx = (stepIdx + 1) % pattern.length;
+        bp.phase = pattern[stepIdx].phase;
+        bp.secondsLeft = pattern[stepIdx].sec;
+        SoundEngine.playBreathCue(bp.phase);
+        this.render();
+      }
+    }, 1000);
+  },
+
+  updateGrounding(key, idx, val) {
+    this.state.therapy.grounding[key][idx] = val;
+    this.save();
+  },
+
+  resetGrounding() {
+    this.state.therapy.grounding = {
+      see: ['', '', '', '', ''],
+      feel: ['', '', '', ''],
+      hear: ['', '', ''],
+      smell: ['', ''],
+      taste: ['']
+    };
+    this.save();
+    this.render();
+  },
+
+  openAddJournalModal() {
+    this.openModal('New Mood & Trigger Entry', `
+      <form onsubmit="App.submitJournal(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Current Mood</label>
+          <select name="mood" class="glass-input">
+            <option value="Calm & Grounded">Calm & Grounded</option>
+            <option value="Focused">Focused</option>
+            <option value="Anxious / Restless">Anxious / Restless</option>
+            <option value="Low Energy">Low Energy</option>
+            <option value="Grateful">Grateful</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Trigger (Optional)</label>
+          <input name="trigger" placeholder="e.g., Fatigue, Social Media, Exam Pressure" class="glass-input" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Reflection</label>
+          <textarea name="entry" required rows="4" placeholder="Write freely..." class="glass-input"></textarea>
+        </div>
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Save Entry</button>
+      </form>
+    `);
+  },
+
+  submitJournal(e) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    this.state.therapy.journal.unshift({
+      id: 'jr_' + Date.now(),
+      date: getTodayKey(),
+      mood: String(fd.get('mood') || 'Calm'),
+      trigger: String(fd.get('trigger') || '').trim(),
+      entry: String(fd.get('entry') || '').trim()
+    });
+    this.save();
+    this.closeModal();
+    this.render();
+  },
+
+  deleteJournal(id) {
+    this.state.therapy.journal = this.state.therapy.journal.filter((j) => j.id !== id);
+    this.save();
+    this.render();
+  },
+
+  /* ==========================================================================
+     MODULE 7: SCREEN TIME RECORD (LIVE IN-APP + EXTERNAL APP USAGE + SVG CHARTS)
+     ========================================================================== */
+  renderScreenTimeView() {
+    const st = this.state.screenTime;
+    const today = getTodayKey();
+    const meeSecs = st.meeSecondsByDate[today] || 0;
+    const meeMins = Math.floor(meeSecs / 60);
+
+    let prodMins = meeMins;
+    let socialMins = 0;
+    st.apps.forEach((a) => {
+      if (a.category === 'Productive') prodMins += a.minutesToday || 0;
+      else socialMins += a.minutesToday || 0;
+    });
+
+    const totalMins = prodMins + socialMins;
+    const limit = Math.max(15, st.dailyLimitMins || 180);
+    const overLimit = totalMins > limit;
+    const prodPct = totalMins > 0 ? Math.round((prodMins / totalMins) * 100) : 100;
+    const socialPct = 100 - prodPct;
+
+    return `
+      ${overLimit ? `
+        <div class="liquid-glass-strong p-4 border-2 border-rose-400/70 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs uppercase tracking-widest font-bold text-rose-300">Daily Screen Limit Exceeded</p>
+            <p class="text-sm mt-0.5">Total logged screen time (${totalMins}m) has passed your ${limit}m daily goal. Consider taking an eye rest.</p>
+          </div>
+          <button onclick="App.navigate('therapy')" class="btn-accent px-3.5 py-2 text-xs shrink-0">Breathe</button>
+        </div>
+      ` : ''}
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- SVG Breakdown Chart & Live Mee Counter (5 cols) -->
+        <div class="lg:col-span-5 liquid-glass p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-lg font-bold">Screen Time Balance</h4>
+            <button onclick="App.openScreenLimitModal()" class="text-xs underline opacity-80">Limit: ${limit}m</button>
+          </div>
+
+          <!-- Custom Inline SVG Donut Chart -->
+          <div class="flex flex-col items-center justify-center py-2">
+            <svg class="w-44 h-44 -rotate-90" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="46" stroke="rgba(255,255,255,0.15)" stroke-width="14" fill="none" />
+              <circle cx="60" cy="60" r="46" stroke="var(--accent)" stroke-width="14" fill="none"
+                stroke-dasharray="289" stroke-dashoffset="${289 - (289 * prodPct) / 100}" />
+              <circle cx="60" cy="60" r="46" stroke="#fb7185" stroke-width="14" fill="none"
+                stroke-dasharray="289" stroke-dashoffset="${289 - (289 * socialPct) / 100}"
+                transform="rotate(${(prodPct / 100) * 360} 60 60)" />
+            </svg>
+            <div class="text-center -mt-28 mb-14">
+              <p class="text-2xl font-bold">${totalMins}m</p>
+              <p class="text-[11px] opacity-70">Total Today</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="liquid-pill p-3">
+              <span class="inline-block w-2.5 h-2.5 rounded-full mr-1" style="background: var(--accent);"></span>
+              <span>Productive: <strong>${prodMins}m</strong> (${prodPct}%)</span>
+            </div>
+            <div class="liquid-pill p-3">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-400 mr-1"></span>
+              <span>Social/Other: <strong>${socialMins}m</strong> (${socialPct}%)</span>
+            </div>
+          </div>
+
+          <div class="liquid-pill p-3.5 flex items-center justify-between">
+            <div>
+              <p class="text-xs opacity-75">Live Time Inside Mee Today</p>
+              <p id="live-mee-screentime" class="text-lg font-bold tabular-nums">${meeMins}m ${String(meeSecs % 60).padStart(2, '0')}s</p>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full font-bold" style="background: var(--accent-soft); color: var(--accent);">Productive</span>
+          </div>
+        </div>
+
+        <!-- External App Usage Tracker (7 cols) -->
+        <div class="lg:col-span-7 liquid-glass p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h4 class="text-lg font-bold">External App Usage Log</h4>
+              <p class="text-xs opacity-75">Track YouTube, Instagram, WhatsApp, Study apps & daily limits</p>
+            </div>
+            <button onclick="App.openAddAppUsageModal()" class="btn-accent px-3.5 py-2 text-xs">+ Add App</button>
+          </div>
+
+          <div class="space-y-2.5">
+            ${st.apps.length === 0 ? `
+              <div class="liquid-pill p-6 text-center text-sm opacity-75">
+                Add apps you use daily (e.g., YouTube, WhatsApp, Study App) to log minutes and compare Productive vs. Entertainment usage.
+              </div>
+            ` : st.apps.map((appItem) => {
+              const barPct = Math.min(100, Math.round(((appItem.minutesToday || 0) / limit) * 100));
+              return `
+                <div class="liquid-pill p-3.5 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span class="font-bold text-sm">${this.escapeHtml(appItem.name)}</span>
+                      <span class="ml-2 text-[11px] px-2 py-0.5 rounded-full ${appItem.category === 'Productive' ? 'bg-emerald-400/20 text-emerald-200' : 'bg-rose-400/20 text-rose-200'}">
+                        ${appItem.category}
+                      </span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-sm font-bold tabular-nums mr-1">${appItem.minutesToday || 0}m</span>
+                      <button onclick="App.adjustAppMinutes('${appItem.id}', 15)" class="btn-accent px-2 py-1 text-xs">+15m</button>
+                      <button onclick="App.adjustAppMinutes('${appItem.id}', -15)" class="liquid-pill px-2 py-1 text-xs font-bold">-15m</button>
+                      <button onclick="App.deleteTrackedApp('${appItem.id}')" class="text-rose-300 text-xs px-1.5">x</button>
+                    </div>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+                    <div class="h-full rounded-full" style="width: ${barPct}%; background: ${appItem.category === 'Productive' ? 'var(--accent)' : '#fb7185'};"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  openScreenLimitModal() {
+    this.openModal('Set Daily Screen Time Limit (Minutes)', `
+      <form onsubmit="App.submitScreenLimit(event)" class="space-y-3">
+        <input type="number" name="limit" min="15" max="900" step="15" value="${this.state.screenTime.dailyLimitMins}" required class="glass-input" />
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Save Limit</button>
+      </form>
+    `);
+  },
+
+  submitScreenLimit(e) {
+    e.preventDefault();
+    this.state.screenTime.dailyLimitMins = Number(new FormData(e.target).get('limit')) || 180;
+    this.save();
+    this.closeModal();
+    this.render();
+  },
+
+  openAddAppUsageModal() {
+    this.openModal('Track External App Usage', `
+      <form onsubmit="App.submitTrackedApp(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold mb-1">App Name</label>
+          <input name="name" required placeholder="e.g., YouTube, Instagram, Anki" class="glass-input" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Category</label>
+          <select name="category" class="glass-input">
+            <option value="Social / Entertainment">Social / Entertainment</option>
+            <option value="Productive">Productive</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Initial Minutes Today</label>
+          <input type="number" name="minutes" min="0" max="900" value="30" class="glass-input" />
+        </div>
+        <button type="submit" class="w-full btn-accent py-2.5 text-sm">Add App</button>
+      </form>
+    `);
+  },
+
+  submitTrackedApp(e) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    this.state.screenTime.apps.push({
+      id: 'app_' + Date.now(),
+      name: String(fd.get('name') || '').trim(),
+      category: String(fd.get('category') || 'Social / Entertainment'),
+      minutesToday: Number(fd.get('minutes')) || 0,
+      date: getTodayKey()
+    });
+    this.save();
+    this.closeModal();
+    this.render();
+  },
+
+  adjustAppMinutes(id, delta) {
+    const appItem = this.state.screenTime.apps.find((a) => a.id === id);
+    if (appItem) {
+      appItem.minutesToday = Math.max(0, (appItem.minutesToday || 0) + delta);
+      SoundEngine.playClick();
+      this.save();
+      this.render();
+    }
+  },
+
+  deleteTrackedApp(id) {
+    this.state.screenTime.apps = this.state.screenTime.apps.filter((a) => a.id !== id);
+    this.save();
+    this.render();
+  },
+
+  /* ==========================================================================
+     MODULE 2 & 6: USER PROFILE + REGION & EDUCATION SYSTEMS
+     ========================================================================== */
+  renderProfileView() {
+    const pr = this.state.profile;
+    const boardsByCountry = {
+      Bangladesh: ['NCTB Bangla Version', 'NCTB English Version', 'English Medium (Cambridge/Edexcel)', 'Madrasah Education Board', 'National / Public / Private University'],
+      India: ['CBSE', 'ICSE / ISC', 'State Board', 'University / UGC'],
+      UK: ['GCSE / A-Level', 'IB Diploma', 'University Undergraduate / Postgraduate'],
+      USA: ['High School / AP', 'Community College', 'University Undergraduate / Graduate'],
+      International: ['IB (International Baccalaureate)', 'Cambridge International', 'Open / Self-Directed']
+    };
+    const boards = boardsByCountry[pr.country] || boardsByCountry.International;
+
+    return `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Personal Profile Card (6 cols) -->
+        <form onsubmit="App.saveProfileForm(event)" class="lg:col-span-6 liquid-glass p-5 space-y-3.5">
+          <h4 class="text-lg font-bold">Personal Profile & Emergency Info</h4>
+
+          <!-- Avatar Upload -->
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl overflow-hidden liquid-pill flex items-center justify-center shrink-0">
+              ${pr.avatarDataUrl
+                ? `<img src="${pr.avatarDataUrl}" alt="Profile Photo" class="w-full h-full object-cover" />`
+                : `<svg class="w-8 h-8 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`
+              }
+            </div>
+            <div class="space-y-1">
+              <label class="btn-accent px-3 py-1.5 text-xs inline-block cursor-pointer">
+                Upload Local Photo
+                <input type="file" accept="image/*" onchange="App.handleAvatarUpload(event)" class="hidden" />
+              </label>
+              ${pr.avatarDataUrl ? `<button type="button" onclick="App.removeAvatar()" class="block text-xs text-rose-300">Remove Photo</button>` : `<p class="text-[11px] opacity-70">Stored offline in IndexedDB</p>`}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Full Name</label>
+              <input name="name" value="${this.escapeHtml(pr.name)}" placeholder="Your Name" class="glass-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Age</label>
+              <input name="age" value="${this.escapeHtml(pr.age)}" placeholder="e.g., 21" class="glass-input" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1">Bio / Personal Motto</label>
+            <input name="bio" value="${this.escapeHtml(pr.bio)}" placeholder="e.g., Steady daily progress." class="glass-input" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Gender</label>
+              <input name="gender" value="${this.escapeHtml(pr.gender)}" placeholder="Optional" class="glass-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Blood Group</label>
+              <select name="bloodGroup" class="glass-input">
+                <option value="">Select</option>
+                ${['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'].map((bg) => `<option value="${bg}" ${pr.bloodGroup === bg ? 'selected' : ''}>${bg}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Emergency Contact</label>
+              <input name="emergencyContact" value="${this.escapeHtml(pr.emergencyContact)}" placeholder="Phone / Name" class="glass-input" />
+            </div>
+          </div>
+
+          <button type="submit" class="w-full btn-accent py-2.5 text-sm">Save Personal Profile</button>
+        </form>
+
+        <!-- Region & Education System (6 cols) -->
+        <div class="lg:col-span-6 space-y-4">
+          <form onsubmit="App.saveEducationForm(event)" class="liquid-glass p-5 space-y-3.5">
+            <h4 class="text-lg font-bold">Region & Education System</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Country / Region</label>
+                <select name="country" onchange="App.changeProfileCountry(this.value)" class="glass-input">
+                  ${Object.keys(boardsByCountry).map((c) => `<option value="${c}" ${pr.country === c ? 'selected' : ''}>${c}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Education Board / Curriculum</label>
+                <select name="educationBoard" class="glass-input">
+                  ${boards.map((b) => `<option value="${this.escapeHtml(b)}" ${pr.educationBoard === b ? 'selected' : ''}>${this.escapeHtml(b)}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">School / College / University Name</label>
+              <input name="institution" value="${this.escapeHtml(pr.institution)}" placeholder="Institution Name" class="glass-input" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Department / Group</label>
+                <input name="department" value="${this.escapeHtml(pr.department)}" placeholder="Science / CSE / Arts" class="glass-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Class / Semester</label>
+                <input name="classSemester" value="${this.escapeHtml(pr.classSemester)}" placeholder="HSC / 4th Sem" class="glass-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Roll / Student ID</label>
+                <input name="studentId" value="${this.escapeHtml(pr.studentId)}" placeholder="ID Number" class="glass-input" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full btn-accent py-2.5 text-sm">Save Education Profile</button>
+          </form>
+
+          <!-- Local Grading Scale Reference Guide -->
+          <div class="liquid-glass p-4 space-y-2">
+            <h5 class="text-sm font-bold">Grading Scale Reference Guide</h5>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="liquid-pill p-3">
+                <p class="font-bold mb-1" style="color: var(--accent);">SSC / HSC (GPA 5.00)</p>
+                <p>80-100%: A+ (5.00)</p>
+                <p>70-79%: A (4.00)</p>
+                <p>60-69%: A- (3.50)</p>
+                <p>50-59%: B (3.00) • 40-49%: C (2.00)</p>
+              </div>
+              <div class="liquid-pill p-3">
+                <p class="font-bold mb-1" style="color: var(--accent);">University (CGPA 4.00)</p>
+                <p>80%+: A+ (4.00) • 75-79%: A (3.75)</p>
+                <p>70-74%: A- (3.50) • 65-69%: B+ (3.25)</p>
+                <p>60-64%: B (3.00) • 55-59%: B- (2.75)</p>
+                <p>50-54%: C+ (2.50) • 40-44%: D (2.00)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  handleAvatarUpload(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxDim = 220;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        this.state.profile.avatarDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+        this.save();
+        this.applyThemeAndLocale();
+        this.render();
+        this.toast('Avatar saved offline');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  },
+
+  removeAvatar() {
+    this.state.profile.avatarDataUrl = '';
+    this.save();
+    this.applyThemeAndLocale();
+    this.render();
+  },
+
+  saveProfileForm(e) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    Object.assign(this.state.profile, {
+      name: String(fd.get('name') || '').trim(),
+      age: String(fd.get('age') || '').trim(),
+      bio: String(fd.get('bio') || '').trim(),
+      gender: String(fd.get('gender') || '').trim(),
+      bloodGroup: String(fd.get('bloodGroup') || ''),
+      emergencyContact: String(fd.get('emergencyContact') || '').trim()
+    });
+    this.save();
+    this.applyThemeAndLocale();
+    this.toast('Profile saved offline');
+  },
+
+  changeProfileCountry(country) {
+    this.state.profile.country = country;
+    this.save();
+    this.render();
+  },
+
+  saveEducationForm(e) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    Object.assign(this.state.profile, {
+      country: String(fd.get('country') || 'Bangladesh'),
+      educationBoard: String(fd.get('educationBoard') || ''),
+      institution: String(fd.get('institution') || '').trim(),
+      department: String(fd.get('department') || '').trim(),
+      classSemester: String(fd.get('classSemester') || '').trim(),
+      studentId: String(fd.get('studentId') || '').trim()
+    });
+    this.save();
+    this.toast('Education details saved');
+  },
+
+  /* ==========================================================================
+     MODULE 8: SETTINGS, THEMES, BILINGUAL MODE & JSON DATA VAULT
+     ========================================================================== */
+  renderSettingsView() {
+    const s = this.state.settings;
+    const themes = [
+      { id: 'green', name: 'Green & White', desc: 'Botanical Emerald & Frost Glass', swatch: 'linear-gradient(135deg, #0d4a33, #34d399)' },
+      { id: 'orange', name: 'Orange & White', desc: 'Warm Citrus Amber & Frost Glass', swatch: 'linear-gradient(135deg, #6b2b08, #fb923c)' },
+      { id: 'bw', name: 'Black & White', desc: 'Obsidian Monochrome & Pure White', swatch: 'linear-gradient(135deg, #09090b, #ffffff)' }
+    ];
+
+    return `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Theme & Appearance (6 cols) -->
+        <div class="lg:col-span-6 liquid-glass p-5 space-y-4">
+          <h4 class="text-lg font-bold">Liquid Glass Color Palettes</h4>
+          <div class="space-y-2.5">
+            ${themes.map((th) => `
+              <button onclick="App.setTheme('${th.id}')"
+                class="w-full liquid-pill p-3.5 flex items-center justify-between gap-3 text-left ${s.theme === th.id ? 'border-2 border-white' : ''}">
+                <div class="flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-xl shrink-0 border border-white/40" style="background: ${th.swatch};"></span>
+                  <div>
+                    <p class="font-bold text-sm">${th.name}</p>
+                    <p class="text-xs opacity-75">${th.desc}</p>
+                  </div>
+                </div>
+                ${s.theme === th.id ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold btn-accent">Active</span>` : ''}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="pt-3 border-t border-white/15 space-y-3">
+            <h5 class="text-sm font-bold">Language, Typography & Audio</h5>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs opacity-75 mb-1">Primary Language</label>
+                <select onchange="App.setLanguage(this.value)" class="glass-input text-xs">
+                  <option value="en" ${s.language === 'en' ? 'selected' : ''}>English (Times New Roman)</option>
+                  <option value="bn" ${s.language === 'bn' ? 'selected' : ''}>বাংলা (Hind Siliguri)</option>
+                  <option value="ar" ${s.language === 'ar' ? 'selected' : ''}>العربية (RTL)</option>
+                  <option value="hi" ${s.language === 'hi' ? 'selected' : ''}>हिन्दी (Hindi)</option>
+                  <option value="es" ${s.language === 'es' ? 'selected' : ''}>Español (Spanish)</option>
+                  <option value="fr" ${s.language === 'fr' ? 'selected' : ''}>Français (French)</option>
+                </select>
+              </div>
+              <div class="flex flex-col justify-end">
+                <button onclick="App.toggleBilingual()" class="liquid-pill py-2.5 px-3 text-xs font-bold">
+                  Bilingual Mode: ${s.bilingual ? 'ON' : 'OFF'}
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button onclick="App.toggleSound()" class="liquid-pill px-4 py-2 text-xs font-bold">
+                Web Audio Chimes: ${s.soundEnabled ? 'Enabled' : 'Muted'}
+              </button>
+              <button onclick="App.requestNotificationPerm()" class="liquid-pill px-4 py-2 text-xs font-bold">
+                Enable System Notifications
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Offline Data Vault: Export / Import / Factory Reset (6 cols) -->
+        <div class="lg:col-span-6 liquid-glass p-5 space-y-4">
+          <h4 class="text-lg font-bold">Offline Data Vault & Backup</h4>
+          <p class="text-xs opacity-80 leading-relaxed">
+            100% of your tasks, alarms, study logs, flashcards, prayer records, recovery timers, screen time, and profile data are stored locally inside your browser's <strong>IndexedDB</strong> and mirrored to <strong>localStorage</strong>. Mee does not send this app data to a Mee backend. Browser storage can still be cleared by the user or the browser, so export backups regularly.
+          </p>
+
+          <div class="space-y-2.5">
+            <button onclick="App.exportJsonBackup()" class="w-full btn-accent py-3 px-4 text-xs sm:text-sm flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Export Complete JSON Backup</span>
+            </button>
+
+            <label class="w-full liquid-pill py-3 px-4 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Import JSON Backup File</span>
+              <input type="file" accept="application/json,.json" onchange="App.importJsonBackup(event)" class="hidden" />
+            </label>
+
+            <button onclick="App.triggerInstall()" class="w-full liquid-pill py-3 px-4 text-xs sm:text-sm font-bold">
+              PWA Installation Guide / Install App
+            </button>
+          </div>
+
+          <div class="pt-4 border-t border-white/15">
+            <button onclick="App.openFactoryResetModal()" class="w-full py-2.5 px-4 rounded-xl border border-rose-400/50 text-rose-300 text-xs font-bold hover:bg-rose-500/15">
+              Factory Reset Local Data
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  toggleBilingual() {
+    this.state.settings.bilingual = !this.state.settings.bilingual;
+    this.save();
+    this.renderNavigation();
+    this.render();
+  },
+
+  toggleSound() {
+    this.state.settings.soundEnabled = !this.state.settings.soundEnabled;
+    if (this.state.settings.soundEnabled) SoundEngine.playClick();
+    this.save();
+    this.render();
+  },
+
+  async requestNotificationPerm() {
+    if (!('Notification' in window)) {
+      this.toast('Notifications not supported in this browser');
+      return;
+    }
+    const perm = await Notification.requestPermission();
+    this.toast(`Notification permission: ${perm}`);
+  },
+
+  exportJsonBackup() {
+    const dataStr = JSON.stringify(this.state, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Mee-Offline-Backup-${getTodayKey()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    this.toast('JSON backup exported');
+  },
+
+  importJsonBackup(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      try {
+        const parsed = JSON.parse(String(ev.target.result || '{}'));
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) ||
+            (!('settings' in parsed) && !('profile' in parsed) && !('tasks' in parsed))) {
+          throw new Error('Not a Mee backup');
+        }
+        this.state = this.deepMerge(DEFAULT_STATE, parsed);
+        this.ensureDailyResets();
+        await this.save();
+        this.applyThemeAndLocale();
+        this.renderNavigation();
+        this.render();
+        this.toast('Backup restored successfully');
+      } catch {
+        this.toast('Invalid JSON backup file');
+      }
+    };
+    reader.readAsText(file);
+  },
+
+  openFactoryResetModal() {
+    this.openModal('Confirm Factory Reset', `
+      <div class="space-y-4">
+        <p class="text-sm opacity-90">This will permanently erase all tasks, alarms, study progress, prayer records, recovery counters, and settings stored on this device. Export a JSON backup first if you want to keep a copy.</p>
+        <div class="flex gap-3">
+          <button onclick="App.closeModal()" class="flex-1 liquid-pill py-2.5 text-xs font-bold">Cancel</button>
+          <button onclick="App.executeFactoryReset()" class="flex-1 py-2.5 rounded-xl bg-rose-500 text-white text-xs font-bold">Yes, Reset Everything</button>
+        </div>
+      </div>
+    `);
+  },
+
+  async executeFactoryReset() {
+    this.state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    await this.save();
+    this.closeModal();
+    this.applyThemeAndLocale();
+    this.renderNavigation();
+    this.render();
+    this.toast('All local data reset');
+  },
+
+  /* ==========================================================================
+     UTILITY HELPERS
+     ========================================================================== */
+  formatDurationDetailed(ms) {
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
+    const days = Math.floor(totalSec / 86400);
+    const hours = Math.floor((totalSec % 86400) / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+    return `${days}d : ${String(hours).padStart(2, '0')}h : ${String(mins).padStart(2, '0')}m : ${String(secs).padStart(2, '0')}s`;
+  },
+
+  escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+};
+// Start the app, then register the same-origin service worker.
+window.addEventListener('DOMContentLoaded', async () => {
+  try {
+    await App.init();
+  } catch (error) {
+    console.error('Mee startup failed:', error);
+    const view = document.getElementById('app-view');
+    if (view) {
+      view.innerHTML = '<div class="liquid-glass p-5"><h2 class="text-lg font-bold">Mee could not start</h2><p class="text-sm mt-2">Reload the app. If the problem continues, restore a recent backup.</p></div>';
+    }
+  }
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    try {
+      const registration = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+      registration.update().catch(() => {});
+      registration.addEventListener('updatefound', () => {
+        const worker = registration.installing;
+        if (!worker) return;
+        worker.addEventListener('statechange', () => {
+          if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+            console.info('Mee update is ready. Reload to use the latest version.');
+          }
+        });
+      });
+    } catch (error) {
+      console.warn('Mee offline support could not be registered:', error);
+    }
+  }
+});
+</script>
+</body>
+</html>
